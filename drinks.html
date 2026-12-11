@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>식당 봉사 음료 계수기</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --line: #e7e2da;
+      --accent: #7c2d12;
+      --accent-soft: #fff7ed;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      min-height: 100vh;
+    }
+    body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .brand-title { font-size: 17px; font-weight: 900; letter-spacing: -0.02em; }
+    .sync-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      background: var(--ok-soft); color: var(--ok);
+    }
+    .sync-badge.off { background: #f5f5f4; color: var(--muted); }
+
+    .mode-tabs { display: flex; gap: 6px; }
+    .mode-btn {
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .mode-btn.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 14px; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .summary-bar {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 16px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .summary-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .summary-date { font-size: 13px; font-weight: 800; color: var(--muted); }
+    .summary-total { font-size: 24px; font-weight: 900; color: var(--accent); }
+    .summary-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-btn {
+      border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 800;
+      cursor: pointer;
+    }
+    .chip-btn.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .chip-btn.danger { color: var(--danger); border-color: #fca5a5; }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .counter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 1000px) {
+      .counter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .drink-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+      padding: 14px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: transform 0.1s, border-color 0.15s;
+    }
+    .drink-card.bumped { border-color: var(--accent); transform: scale(1.015); }
+    .drink-head { display: flex; align-items: center; gap: 10px; }
+    .drink-emoji {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;
+    }
+    .drink-meta { min-width: 0; }
+    .drink-name { font-size: 16px; font-weight: 900; line-height: 1.25; word-break: keep-all; }
+    .drink-note { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+
+    .drink-count-wrap {
+      background: #fafaf9; border-radius: 12px; padding: 10px;
+      text-align: center; border: 1px solid #f0ece6;
+    }
+    .drink-count { font-size: 32px; font-weight: 900; color: var(--ink); line-height: 1; }
+    .drink-unit { font-size: 14px; font-weight: 800; color: var(--muted); margin-left: 3px; }
+
+    .drink-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .btn-minus {
+      height: 48px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: #fff; color: var(--muted); font-size: 18px; font-weight: 900; cursor: pointer;
+    }
+    .btn-minus:active { background: #f5f5f4; }
+    .btn-plus {
+      height: 48px; border-radius: 12px; border: none;
+      background: var(--accent); color: #fff; font-size: 20px; font-weight: 900; cursor: pointer;
+    }
+    .btn-plus:active { opacity: 0.88; transform: scale(0.98); }
+
+    .log-bar {
+      margin-top: 16px; background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow);
+    }
+    .log-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .log-title { font-size: 13px; font-weight: 900; color: var(--muted); }
+    .log-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .log-pill {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: #f5f5f4; color: var(--ink);
+    }
+    .log-pill.minus { background: var(--danger-soft); color: var(--danger); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .panel-title { font-size: 16px; font-weight: 900; margin: 0 0 12px; }
+    .emoji-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .emoji-opt {
+      width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line);
+      background: #fff; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .emoji-opt.active { border-color: var(--accent); background: var(--accent-soft); }
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 640px) {
+      .form-row.two { grid-template-columns: 1.4fr 1fr auto; }
+    }
+    .inp {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 14px; font-family: inherit; font-weight: 600;
+    }
+    .primary-btn {
+      padding: 11px 16px; border-radius: 10px; border: none;
+      background: var(--accent); color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .edit-list { display: grid; gap: 10px; }
+    .edit-item {
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff;
+    }
+    .edit-item .emoji-inp { width: 52px; text-align: center; font-size: 18px; padding: 8px 4px; }
+    .edit-item .name-inp { flex: 1 1 140px; }
+    .edit-item .note-inp { flex: 1 1 110px; }
+    .mini-btn {
+      padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line);
+      background: #fff; color: var(--ink); font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .mini-btn.save { background: var(--ok-soft); color: var(--ok); border-color: #86efac; }
+    .mini-btn.del { background: var(--danger-soft); color: var(--danger); border-color: #fca5a5; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 18px; padding: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; }
+    .modal-title { font-size: 17px; font-weight: 900; }
+    .close-btn {
+      border: none; background: #f5f5f4; width: 32px; height: 32px;
+      border-radius: 999px; font-size: 16px; cursor: pointer; font-weight: 900;
+    }
+    .report-paper {
+      border: 1.5px solid #e4e4e7; border-radius: 12px; padding: 14px; background: #fff;
+    }
+    .report-head { text-align: center; border-bottom: 2px solid #18181b; padding-bottom: 8px; margin-bottom: 10px; }
+    .report-head h3 { margin: 0 0 2px; font-size: 17px; font-weight: 900; }
+    .report-head p { margin: 0; font-size: 12px; color: #52525b; }
+    .report-total {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #f4f4f5; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px;
+      font-weight: 800;
+    }
+    .report-total span:last-child { font-size: 20px; font-weight: 900; color: var(--accent); }
+    .report-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #e4e4e7; font-size: 14px; font-weight: 700; }
+    .report-row:last-child { border-bottom: none; }
+    .report-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
+      background: #1c1917; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; z-index: 80; transition: all 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media print {
+      body > *:not(#reportModal) { display: none !important; }
+      #reportModal { position: static !important; display: block !important; background: none !important; padding: 0 !important; }
+      #reportModal .modal { box-shadow: none !important; max-width: 100% !important; max-height: none !important; padding: 0 !important; }
+      #reportModal .modal-head, #reportModal .report-actions, #reportModal .memo-box { display: none !important; }
+      .report-paper { border: none !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title" id="headerTitle">🥤 식당 봉사 음료 계수기</span>
+      <span class="sync-badge" id="syncBadge">● 실시간 연동</span>
+    </div>
+    <nav class="mode-tabs">
+      <button type="button" class="mode-btn active" data-tab="counter">🥤 음료 계수</button>
+      <button type="button" class="mode-btn" data-tab="manage">⚙️ 음료 추가·수정</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- 1. 계수 화면 -->
+    <section class="view active" id="view-counter">
+      <div class="summary-bar">
+        <div class="summary-left">
+          <span class="summary-date" id="todayLabel"></span>
+          <span class="summary-total" id="totalCountLabel">총 0잔</span>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="chip-btn accent" id="openReportBtn">📊 집계표</button>
+          <button type="button" class="chip-btn danger" id="openResetBtn">🗑️ 오늘 초기화</button>
+        </div>
+      </div>
+
+      <div class="counter-grid" id="counterGrid"></div>
+
+      <div class="log-bar">
+        <div class="log-head">
+          <span class="log-title">최근 기록</span>
+          <button type="button" class="chip-btn" id="undoBtn" style="padding:4px 10px;font-size:12px;">↩️ 방금 취소</button>
+        </div>
+        <div class="log-list" id="logList">
+          <span style="font-size:12px;color:var(--muted);">아직 기록이 없어요. 아래 음료의 +1 버튼을 눌러보세요!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 음료 추가·수정 화면 -->
+    <section class="view" id="view-manage">
+      <div class="panel">
+        <h2 class="panel-title">➕ 새 음료 추가</h2>
+        <div class="emoji-picker" id="emojiPicker">
+          <button type="button" class="emoji-opt active" data-emoji="☕">☕</button>
+          <button type="button" class="emoji-opt" data-emoji="🧊">🧊</button>
+          <button type="button" class="emoji-opt" data-emoji="🍑">🍑</button>
+          <button type="button" class="emoji-opt" data-emoji="🌼">🌼</button>
+          <button type="button" class="emoji-opt" data-emoji="🍫">🍫</button>
+          <button type="button" class="emoji-opt" data-emoji="🥤">🥤</button>
+          <button type="button" class="emoji-opt" data-emoji="🍵">🍵</button>
+          <button type="button" class="emoji-opt" data-emoji="🥛">🥛</button>
+          <button type="button" class="emoji-opt" data-emoji="🧃">🧃</button>
+          <button type="button" class="emoji-opt" data-emoji="💧">💧</button>
+        </div>
+        <div class="form-row two">
+          <input type="text" class="inp" id="newDrinkName" placeholder="음료 이름 (예: 식혜, 유자차)" />
+          <input type="text" class="inp" id="newDrinkNote" placeholder="구분/메모 (선택, 예: 아이스)" />
+          <button type="button" class="primary-btn" id="addDrinkBtn">추가하기</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">📝 등록된 음료 수정 · 순서 · 삭제</h2>
+        <div class="edit-list" id="editList"></div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">📡 여러 기기 함께 계수하기 (포스기와 완전 별도)</h2>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5;">
+          같은 링크를 연 봉사자분들끼리 음료 목록과 잔 수가 실시간으로 함께 올라갑니다.
+        </p>
+        <div class="form-row two">
+          <input type="text" class="inp" id="topicInput" placeholder="동기화 코드" />
+          <input type="text" class="inp" id="titleInput" placeholder="화면 제목 (예: 식당 봉사 음료 계수기)" />
+          <button type="button" class="primary-btn" id="saveSyncBtn">설정 저장</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 집계표 모달 -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="modal-title">📊 오늘 음료 집계표</span>
+        <button type="button" class="close-btn" id="closeReportBtn">✕</button>
+      </div>
+      <div class="report-paper" id="reportPaper"></div>
+      <div class="memo-box">
+        <label for="reportMemoInput" style="display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px;">📝 봉사 메모 (사진·인쇄에 함께 저장)</label>
+        <textarea class="inp" id="reportMemoInput" rows="2" placeholder="예: 1부 120명, 남은 생수 1박스"></textarea>
+      </div>
+      <div class="report-actions">
+        <button type="button" class="chip-btn" id="copyReportBtn">📋 복사</button>
+        <button type="button" class="chip-btn" id="saveReportImgBtn">🖼️ 사진 저장</button>
+        <button type="button" class="primary-btn" id="printReportBtn">📄 PDF/인쇄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 초기화 확인 모달 -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-head">
+        <span class="modal-title">🗑️ 오늘 계수 초기화</span>
+        <button type="button" class="close-btn" id="closeResetBtn">✕</button>
+      </div>
+      <p style="margin:0;font-size:14px;line-height:1.5;">
+        오늘 세어 둔 음료 잔 수를 모두 <strong>0잔</strong>으로 되돌릴까요?<br>
+        <span style="font-size:12px;color:var(--muted);">(등록된 음료 목록은 그대로 유지됩니다)</span>
+      </p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button type="button" class="chip-btn" id="cancelResetBtn">취소</button>
+        <button type="button" class="primary-btn" id="confirmResetBtn" style="background:var(--danger);">네, 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "volunteer_drink_counter_v1";
+    const DEFAULT_DRINKS = [
+      { id: "d1", emoji: "☕", name: "핫 아메리카노", note: "따뜻한 커피" },
+      { id: "d2", emoji: "🧊", name: "아이스 아메리카노", note: "시원한 커피" },
+      { id: "d3", emoji: "🍑", name: "복숭아 아이스티", note: "아이스" },
+      { id: "d4", emoji: "🌼", name: "핫 캐모마일", note: "허브티" },
+      { id: "d5", emoji: "🍫", name: "핫초코", note: "달콤한 음료" },
+      { id: "d6", emoji: "💧", name: "생수", note: "500ml" },
+    ];
+
+    function getTodayStr() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    }
+
+    function getTimeStr() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    let state = {
+      title: "식당 봉사 음료 계수기",
+      topic: "pickle-volunteer-hanjun-01",
+      drinks: JSON.parse(JSON.stringify(DEFAULT_DRINKS)),
+      countsByDate: {},
+      logsByDate: {},
+      memoByDate: {},
+      updatedAt: 0,
+    };
+
+    let selectedEmoji = "☕";
+    let seenSyncIds = new Set();
+    let syncTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!Array.isArray(state.drinks) || !state.drinks.length) {
+            state.drinks = JSON.parse(JSON.stringify(DEFAULT_DRINKS));
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function getTodayCounts() {
+      const d = getTodayStr();
+      if (!state.countsByDate[d]) state.countsByDate[d] = {};
+      return state.countsByDate[d];
+    }
+
+    function getTodayLogs() {
+      const d = getTodayStr();
+      if (!state.logsByDate[d]) state.logsByDate[d] = [];
+      return state.logsByDate[d];
+    }
+
+    async function publishEvent(payload) {
+      const topic = (state.topic || "").trim();
+      if (!topic) return;
+      const body = JSON.stringify({ ...payload, sender: CLIENT_ID, ts: Date.now() });
+      try {
+        await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+          method: "POST",
+          body,
+        });
+      } catch (e) {}
+    }
+
+    const CLIENT_ID = "c_" + Math.random().toString(36).slice(2, 10);
+
+    async function pollSync() {
+      const topic = (state.topic || "").trim();
+      const badge = document.getElementById("syncBadge");
+      if (!topic) {
+        badge.textContent = "○ 로컬 전용";
+        badge.classList.add("off");
+        return;
+      }
+      try {
+        const res = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/json?poll=1&since=12h`);
+        if (!res.ok) throw new Error("poll failed");
+        const text = await res.text();
+        badge.textContent = "● 실시간 연동";
+        badge.classList.remove("off");
+        const lines = text.trim().split("\n").filter(Boolean);
+        let changed = false;
+        lines.forEach(line => {
+          try {
+            const ev = JSON.parse(line);
+            if (!ev.id || seenSyncIds.has(ev.id)) return;
+            seenSyncIds.add(ev.id);
+            if (!ev.message) return;
+            const msg = JSON.parse(ev.message);
+            if (msg.sender === CLIENT_ID) return;
+            if (msg.type === "DELTA" && msg.date === getTodayStr()) {
+              const counts = getTodayCounts();
+              counts[msg.drinkId] = Math.max(0, Number(counts[msg.drinkId] || 0) + Number(msg.delta || 0));
+              const logs = getTodayLogs();
+              if (msg.logText) {
+                logs.unshift({ text: msg.logText, delta: msg.delta, drinkId: msg.drinkId });
+                if (logs.length > 20) logs.length = 20;
+              }
+              changed = true;
+            } else if (msg.type === "DRINKS" && Array.isArray(msg.drinks)) {
+              if ((msg.ts || 0) > (state.updatedAt || 0)) {
+                state.drinks = msg.drinks;
+                state.updatedAt = msg.ts || Date.now();
+                changed = true;
+              }
+            } else if (msg.type === "RESET" && msg.date === getTodayStr()) {
+              state.countsByDate[msg.date] = {};
+              state.logsByDate[msg.date] = [];
+              changed = true;
+            }
+          } catch (e) {}
+        });
+        if (changed) {
+          saveState();
+          renderAll();
+        }
+      } catch (e) {
+        badge.textContent = "○ 오프라인 저장";
+        badge.classList.add("off");
+      }
+    }
+
+    function changeCount(drinkId, delta) {
+      const counts = getTodayCounts();
+      const prev = Number(counts[drinkId] || 0);
+      const next = Math.max(0, prev + delta);
+      if (next === prev && delta < 0) return;
+      counts[drinkId] = next;
+
+      const drink = state.drinks.find(d => d.id === drinkId);
+      const label = drink ? drink.name : "음료";
+      const logText = `${getTimeStr()} ${label} ${delta > 0 ? "+1" : "-1"}`;
+      const logs = getTodayLogs();
+      logs.unshift({ text: logText, delta, drinkId });
+      if (logs.length > 20) logs.length = 20;
+
+      saveState();
+      renderCounter();
+      renderLogs();
+
+      if (navigator.vibrate) try { navigator.vibrate(25); } catch (e) {}
+      const card = document.querySelector(`.drink-card[data-id="${drinkId}"]`);
+      if (card) {
+        card.classList.add("bumped");
+        setTimeout(() => card.classList.remove("bumped"), 160);
+      }
+
+      publishEvent({ type: "DELTA", date: getTodayStr(), drinkId, delta, logText });
+    }
+
+    function renderCounter() {
+      document.getElementById("headerTitle").textContent = `🥤 ${state.title || "식당 봉사 음료 계수기"}`;
+      document.getElementById("todayLabel").textContent = getTodayStr();
+
+      const counts = getTodayCounts();
+      let total = 0;
+      state.drinks.forEach(d => { total += Number(counts[d.id] || 0); });
+      document.getElementById("totalCountLabel").textContent = `총 ${total.toLocaleString("ko-KR")}잔`;
+
+      const grid = document.getElementById("counterGrid");
+      grid.innerHTML = "";
+      state.drinks.forEach(d => {
+        const cnt = Number(counts[d.id] || 0);
+        const card = document.createElement("div");
+        card.className = "drink-card";
+        card.dataset.id = d.id;
+
+        const head = document.createElement("div");
+        head.className = "drink-head";
+        const emo = document.createElement("div");
+        emo.className = "drink-emoji";
+        emo.textContent = d.emoji || "🥤";
+        const meta = document.createElement("div");
+        meta.className = "drink-meta";
+        const nm = document.createElement("div");
+        nm.className = "drink-name";
+        nm.textContent = d.name;
+        meta.appendChild(nm);
+        if (d.note) {
+          const nt = document.createElement("div");
+          nt.className = "drink-note";
+          nt.textContent = d.note;
+          meta.appendChild(nt);
+        }
+        head.append(emo, meta);
+
+        const cWrap = document.createElement("div");
+        cWrap.className = "drink-count-wrap";
+        const cNum = document.createElement("span");
+        cNum.className = "drink-count";
+        cNum.textContent = cnt;
+        const cUnit = document.createElement("span");
+        cUnit.className = "drink-unit";
+        cUnit.textContent = "잔";
+        cWrap.append(cNum, cUnit);
+
+        const btns = document.createElement("div");
+        btns.className = "drink-btns";
+        const bMinus = document.createElement("button");
+        bMinus.type = "button"; bMinus.className = "btn-minus"; bMinus.textContent = "-1";
+        bMinus.addEventListener("click", () => changeCount(d.id, -1));
+        const bPlus = document.createElement("button");
+        bPlus.type = "button"; bPlus.className = "btn-plus"; bPlus.textContent = "+1";
+        bPlus.addEventListener("click", () => changeCount(d.id, 1));
+        btns.append(bMinus, bPlus);
+
+        card.append(head, cWrap, btns);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderLogs() {
+      const logs = getTodayLogs();
+      const list = document.getElementById("logList");
+      list.innerHTML = "";
+      if (!logs.length) {
+        const sp = document.createElement("span");
+        sp.style.cssText = "font-size:12px;color:var(--muted);";
+        sp.textContent = "아직 기록이 없어요. 아래 음료의 +1 버튼을 눌러보세요!";
+        list.appendChild(sp);
+        return;
+      }
+      logs.slice(0, 6).forEach(l => {
+        const pill = document.createElement("span");
+        pill.className = "log-pill" + (l.delta < 0 ? " minus" : "");
+        pill.textContent = l.text;
+        list.appendChild(pill);
+      });
+    }
+
+    function renderManage() {
+      document.getElementById("topicInput").value = state.topic || "";
+      document.getElementById("titleInput").value = state.title || "";
+      const list = document.getElementById("editList");
+      list.innerHTML = "";
+      state.drinks.forEach((d, idx) => {
+        const row = document.createElement("div");
+        row.className = "edit-item";
+
+        const eInp = document.createElement("input");
+        eInp.className = "inp emoji-inp"; eInp.value = d.emoji || "🥤";
+        const nInp = document.createElement("input");
+        nInp.className = "inp name-inp"; nInp.value = d.name; nInp.placeholder = "음료 이름";
+        const mInp = document.createElement("input");
+        mInp.className = "inp note-inp"; mInp.value = d.note || ""; mInp.placeholder = "구분/메모";
+
+        const upBtn = document.createElement("button");
+        upBtn.type = "button"; upBtn.className = "mini-btn"; upBtn.textContent = "▲";
+        upBtn.disabled = idx === 0;
+        upBtn.addEventListener("click", () => {
+          const tmp = state.drinks[idx - 1];
+          state.drinks[idx - 1] = state.drinks[idx];
+          state.drinks[idx] = tmp;
+          state.updatedAt = Date.now();
+          saveState(); renderAll();
+          publishEvent({ type: "DRINKS", drinks: state.drinks });
+        });
+
+        const downBtn = document.createElement("button");
+        downBtn.type = "button"; downBtn.className = "mini-btn"; downBtn.textContent = "▼";
+        downBtn.disabled = idx === state.drinks.length - 1;
+        downBtn.addEventListener("click", () => {
+          const tmp = state.drinks[idx + 1];
+          state.drinks[idx + 1] = state.drinks[idx];
+          state.drinks[idx] = tmp;
+          state.updatedAt = Date.now();
+          saveState(); renderAll();
+          publishEvent({ type: "DRINKS", drinks: state.drinks });
+        });
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button"; saveBtn.className = "mini-btn save"; saveBtn.textContent = "저장";
+        saveBtn.addEventListener("click", () => {
+          const nameVal = nInp.value.trim();
+          if (!nameVal) { showToast("음료 이름을 입력해 주세요."); return; }
+          d.emoji = eInp.value.trim() || "🥤";
+          d.name = nameVal;
+          d.note = mInp.value.trim();
+          state.updatedAt = Date.now();
+          saveState(); renderAll();
+          publishEvent({ type: "DRINKS", drinks: state.drinks });
+          showToast(`'${d.name}' 수정했어요!`);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button"; delBtn.className = "mini-btn del"; delBtn.textContent = "삭제";
+        delBtn.addEventListener("click", () => {
+          if (state.drinks.length <= 1) { showToast("최소 1개 음료는 있어야 해요."); return; }
+          state.drinks = state.drinks.filter(x => x.id !== d.id);
+          state.updatedAt = Date.now();
+          saveState(); renderAll();
+          publishEvent({ type: "DRINKS", drinks: state.drinks });
+          showToast(`'${d.name}' 삭제했어요.`);
+        });
+
+        row.append(eInp, nInp, mInp, upBtn, downBtn, saveBtn, delBtn);
+        list.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      renderCounter();
+      renderLogs();
+      renderManage();
+    }
+
+    // 탭 전환
+    document.querySelectorAll(".mode-btn[data-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".mode-btn[data-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${tab}`));
+      });
+    });
+
+    // 이모지 선택
+    document.querySelectorAll("#emojiPicker .emoji-opt").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedEmoji = btn.dataset.emoji;
+        document.querySelectorAll("#emojiPicker .emoji-opt").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // 새 음료 추가
+    document.getElementById("addDrinkBtn").addEventListener("click", () => {
+      const name = document.getElementById("newDrinkName").value.trim();
+      const note = document.getElementById("newDrinkNote").value.trim();
+      if (!name) { showToast("음료 이름을 입력해 주세요."); return; }
+      const newItem = {
+        id: "d_" + Date.now().toString(36),
+        emoji: selectedEmoji,
+        name,
+        note,
+      };
+      state.drinks.push(newItem);
+      state.updatedAt = Date.now();
+      document.getElementById("newDrinkName").value = "";
+      document.getElementById("newDrinkNote").value = "";
+      saveState(); renderAll();
+      publishEvent({ type: "DRINKS", drinks: state.drinks });
+      showToast(`'${name}' 추가했어요!`);
+    });
+
+    // 동기화 설정 저장
+    document.getElementById("saveSyncBtn").addEventListener("click", () => {
+      state.topic = document.getElementById("topicInput").value.trim();
+      state.title = document.getElementById("titleInput").value.trim() || "식당 봉사 음료 계수기";
+      saveState(); renderAll();
+      seenSyncIds.clear();
+      pollSync();
+      showToast("설정을 저장했어요!");
+    });
+
+    // 방금 취소
+    document.getElementById("undoBtn").addEventListener("click", () => {
+      const logs = getTodayLogs();
+      if (!logs.length) { showToast("취소할 기록이 없어요."); return; }
+      const last = logs.shift();
+      const counts = getTodayCounts();
+      const rev = -(last.delta || 1);
+      counts[last.drinkId] = Math.max(0, Number(counts[last.drinkId] || 0) + rev);
+      saveState(); renderCounter(); renderLogs();
+      publishEvent({ type: "DELTA", date: getTodayStr(), drinkId: last.drinkId, delta: rev, logText: `${getTimeStr()} 방금 취소` });
+      showToast("방금 기록을 취소했어요.");
+    });
+
+    // 초기화 모달
+    document.getElementById("openResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.add("open");
+    });
+    document.getElementById("closeResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("open");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      document.getElementById("resetModal").classList.remove("open");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      const d = getTodayStr();
+      state.countsByDate[d] = {};
+      state.logsByDate[d] = [];
+      saveState(); renderAll();
+      document.getElementById("resetModal").classList.remove("open");
+      publishEvent({ type: "RESET", date: d });
+      showToast("오늘 계수를 초기화했어요!");
+    });
+
+    // 집계표 모달
+    function buildReportText() {
+      const d = getTodayStr();
+      const counts = getTodayCounts();
+      let total = 0;
+      const lines = state.drinks.map(item => {
+        const c = Number(counts[item.id] || 0);
+        total += c;
+        return `- ${item.emoji || "🥤"} ${item.name}${item.note ? ` (${item.note})` : ""}: ${c}잔`;
+      });
+      const memo = (state.memoByDate[d] || "").trim();
+      return `[${state.title}] ${d} 집계\n총 제공: ${total}잔\n\n${lines.join("\n")}${memo ? `\n\n📝 메모: ${memo}` : ""}`;
+    }
+
+    function renderReport() {
+      const d = getTodayStr();
+      const counts = getTodayCounts();
+      let total = 0;
+      state.drinks.forEach(item => { total += Number(counts[item.id] || 0); });
+      const paper = document.getElementById("reportPaper");
+      paper.innerHTML = "";
+
+      const head = document.createElement("div");
+      head.className = "report-head";
+      head.innerHTML = `<h3>${state.title}</h3><p>${d} · ${getTimeStr()} 기준</p>`;
+      paper.appendChild(head);
+
+      const tot = document.createElement("div");
+      tot.className = "report-total";
+      tot.innerHTML = `<span>오늘 총 제공 잔 수</span><span>${total.toLocaleString("ko-KR")}잔</span>`;
+      paper.appendChild(tot);
+
+      state.drinks.forEach(item => {
+        const c = Number(counts[item.id] || 0);
+        const row = document.createElement("div");
+        row.className = "report-row";
+        const left = document.createElement("span");
+        left.textContent = `${item.emoji || "🥤"} ${item.name}${item.note ? ` (${item.note})` : ""}`;
+        const right = document.createElement("span");
+        right.textContent = `${c}잔`;
+        row.append(left, right);
+        paper.appendChild(row);
+      });
+
+      const memo = (state.memoByDate[d] || "").trim();
+      if (memo) {
+        const mDiv = document.createElement("div");
+        mDiv.style.cssText = "margin-top:10px;padding:8px 10px;background:#fef9c3;border-radius:8px;font-size:13px;color:#854d0e;white-space:pre-wrap;";
+        mDiv.textContent = `📝 ${memo}`;
+        paper.appendChild(mDiv);
+      }
+    }
+
+    document.getElementById("openReportBtn").addEventListener("click", () => {
+      document.getElementById("reportMemoInput").value = state.memoByDate[getTodayStr()] || "";
+      renderReport();
+      document.getElementById("reportModal").classList.add("open");
+    });
+    document.getElementById("closeReportBtn").addEventListener("click", () => {
+      document.getElementById("reportModal").classList.remove("open");
+    });
+    document.getElementById("reportMemoInput").addEventListener("input", (e) => {
+      state.memoByDate[getTodayStr()] = e.target.value;
+      saveState();
+      renderReport();
+    });
+    document.getElementById("copyReportBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildReportText());
+        showToast("집계표를 복사했어요!");
+      } catch (e) { showToast("복사에 실패했어요."); }
+    });
+    document.getElementById("printReportBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("saveReportImgBtn").addEventListener("click", () => {
+      const d = getTodayStr();
+      const counts = getTodayCounts();
+      let total = 0;
+      state.drinks.forEach(item => { total += Number(counts[item.id] || 0); });
+      const memo = (state.memoByDate[d] || "").trim();
+
+      const W = 680, padX = 40;
+      const rows = [
+        { k: "title", t: state.title },
+        { k: "sub", t: `${d} · ${getTimeStr()} 기준` },
+        { k: "total", l: "오늘 총 제공 잔 수", r: `${total.toLocaleString("ko-KR")}잔` },
+        ...state.drinks.map(it => ({
+          k: "row",
+          l: `${it.emoji || "🥤"} ${it.name}${it.note ? ` (${it.note})` : ""}`,
+          r: `${Number(counts[it.id] || 0)}잔`,
+        })),
+      ];
+      if (memo) {
+        rows.push({ k: "memo", t: `📝 ${memo}` });
+      }
+      const heights = { title: 40, sub: 28, total: 64, row: 34, memo: 36 };
+      const H = 40 + rows.reduce((s, x) => s + (heights[x.k] || 32), 0) + 32;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W * 2; canvas.height = H * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+
+      const font = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+      let y = 40;
+      rows.forEach(r => {
+        if (r.k === "title") {
+          ctx.fillStyle = "#18181b"; ctx.font = `800 24px ${font}`; ctx.textAlign = "center";
+          ctx.fillText(r.t, W / 2, y + 24);
+        } else if (r.k === "sub") {
+          ctx.fillStyle = "#52525b"; ctx.font = `500 14px ${font}`; ctx.textAlign = "center";
+          ctx.fillText(r.t, W / 2, y + 18);
+        } else if (r.k === "total") {
+          ctx.fillStyle = "#fff7ed"; ctx.fillRect(padX, y + 4, W - padX * 2, 50);
+          ctx.fillStyle = "#1c1917"; ctx.font = `800 17px ${font}`; ctx.textAlign = "left";
+          ctx.fillText(r.l, padX + 14, y + 35);
+          ctx.fillStyle = "#7c2d12"; ctx.font = `900 24px ${font}`; ctx.textAlign = "right";
+          ctx.fillText(r.r, W - padX - 14, y + 36);
+        } else if (r.k === "row") {
+          ctx.fillStyle = "#18181b"; ctx.font = `700 16px ${font}`; ctx.textAlign = "left";
+          ctx.fillText(r.l, padX, y + 22);
+          ctx.textAlign = "right"; ctx.fillText(r.r, W - padX, y + 22);
+        } else if (r.k === "memo") {
+          ctx.fillStyle = "#fef9c3"; ctx.fillRect(padX, y + 4, W - padX * 2, 28);
+          ctx.fillStyle = "#854d0e"; ctx.font = `700 14px ${font}`; ctx.textAlign = "left";
+          ctx.fillText(r.t, padX + 10, y + 23);
+        }
+        y += heights[r.k] || 32;
+      });
+
+      const link = document.createElement("a");
+      link.download = `음료집계_${d}.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link); link.click(); link.remove();
+      showToast("집계표 사진을 저장했어요!");
+    });
+
+    // 초기화
+    loadState();
+    renderAll();
+    pollSync();
+    syncTimer = setInterval(pollSync, 4000);
+  </script>
+</body>
+</html>
