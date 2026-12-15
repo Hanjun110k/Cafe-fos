@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>횡성 가족 아침 브리핑</title>
+<meta property="og:title" content="☀️ 횡성 가족 아침 브리핑">
+<meta property="og:description" content="날씨·미세먼지·뉴스·환율·고속도로·주유소 최저가를 한 장으로. 매일 아침 8시 업데이트.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#12161c;
+    --ink-soft:#4b5563;
+    --line:#e3e7ee;
+    --bg:#f2f5f9;
+    --card:#ffffff;
+    --navy:#0f3d6e;
+    --good:#12794a;
+    --warn:#b45309;
+    --bad:#b91c1c;
+    --chip:#eef3fa;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:18px;
+    line-height:1.5;
+    letter-spacing:-0.01em;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px;}
+
+  header{
+    background:linear-gradient(160deg,#0f3d6e 0%,#1b5c9b 100%);
+    color:#fff;
+    padding:26px 0 22px;
+    margin-bottom:16px;
+  }
+  header .wrap{padding:0 18px;}
+  .kicker{font-size:15px;opacity:.85;letter-spacing:.02em;}
+  h1{font-size:27px;margin:4px 0 6px;line-height:1.25;font-weight:800;}
+  .date{font-size:19px;font-weight:700;}
+  .stamp{font-size:14px;opacity:.9;margin-top:8px;}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 18px 20px;
+    margin:0 0 14px;
+    box-shadow:0 2px 6px rgba(15,61,110,.05);
+  }
+  .card h2{
+    font-size:20px;
+    margin:0 0 14px;
+    display:flex;align-items:center;gap:8px;
+    font-weight:800;
+    color:var(--navy);
+  }
+  .card h2 .no{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:26px;height:26px;border-radius:8px;background:var(--chip);
+    font-size:15px;color:var(--navy);font-weight:800;flex:0 0 auto;
+  }
+
+  /* 날씨 */
+  .nowline{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;}
+  .temp{font-size:60px;font-weight:800;line-height:1;letter-spacing:-0.03em;}
+  .temp small{font-size:24px;font-weight:700;margin-left:2px;}
+  .cond{font-size:21px;font-weight:700;padding-bottom:6px;}
+  .cond span{display:block;font-size:15px;color:var(--ink-soft);font-weight:600;}
+  .hl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .hl div{
+    background:var(--chip);border-radius:12px;padding:10px 14px;
+    font-size:17px;
+  }
+  .hl b{font-size:19px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .chips span{font-size:15px;color:var(--ink-soft);background:#f6f8fb;border:1px solid var(--line);border-radius:999px;padding:5px 11px;}
+  .dust{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+  .dust .row{display:flex;align-items:center;gap:10px;font-size:17px;flex-wrap:wrap;}
+  .dust .row + .row{margin-top:6px;}
+  .grade{font-weight:800;padding:2px 10px;border-radius:8px;font-size:16px;}
+  .grade.good{color:#0b5f3a;background:#dcf5e7;}
+  .grade.mid{color:#8a5300;background:#fdf0d5;}
+  .grade.bad{color:#8c1d1d;background:#fbdede;}
+  .note{font-size:16px;color:var(--ink-soft);margin-top:10px;}
+  .forecast{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .forecast div{
+    flex:1 1 150px;border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:#fafcff;
+  }
+  .forecast .d{font-size:15px;color:var(--ink-soft);font-weight:700;}
+  .forecast .v{font-size:19px;font-weight:800;margin-top:2px;}
+  .forecast .s{font-size:15px;color:var(--ink-soft);margin-top:3px;}
+
+  /* 뉴스 */
+  ol.news{list-style:none;margin:0;padding:0;counter-reset:n;}
+  ol.news li{position:relative;padding:0 0 16px 34px;counter-increment:n;}
+  ol.news li:last-child{padding-bottom:0;}
+  ol.news li::before{
+    content:counter(n);
+    position:absolute;left:0;top:1px;
+    width:24px;height:24px;border-radius:50%;
+    background:var(--navy);color:#fff;
+    font-size:14px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .ntitle{font-size:18px;font-weight:800;line-height:1.4;}
+  .nsum{font-size:16px;color:#333b46;margin-top:4px;}
+  .nsrc{font-size:13px;color:#8b95a3;margin-top:5px;}
+
+  /* 환율 */
+  .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .big .num{font-size:46px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;}
+  .big .unit{font-size:20px;font-weight:700;}
+  .up{color:var(--bad);font-weight:800;font-size:19px;}
+  .down{color:#0b5f3a;font-weight:800;font-size:19px;}
+
+  /* 고속도로 */
+  .traffic-item{border-top:1px solid var(--line);padding:14px 0 2px;}
+  .traffic-item:first-of-type{border-top:0;padding-top:0;}
+  .thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .thead .r{font-size:19px;font-weight:800;}
+  .badge{font-size:14px;font-weight:800;border-radius:8px;padding:3px 10px;}
+  .badge.ok{color:#0b5f3a;background:#dcf5e7;}
+  .badge.slow{color:#8a5300;background:#fdf0d5;}
+  .badge.care{color:#8c1d1d;background:#fbdede;}
+  .tstat{font-size:17px;font-weight:700;margin-top:6px;}
+  .tdetail{font-size:16px;color:#333b46;margin-top:4px;}
+  .tinc{font-size:15px;color:#8a5300;background:#fff8e8;border-radius:10px;padding:8px 11px;margin-top:8px;}
+
+  /* 주유소 */
+  .fuel-sub{margin-top:6px;}
+  .fuel-sub + .fuel-sub{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px;}
+  .fuel-sub h3{margin:0 0 4px;font-size:18px;font-weight:800;}
+  .avg{font-size:15px;color:var(--ink-soft);}
+  ul.stations{list-style:none;margin:10px 0 0;padding:0;}
+  ul.stations li{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:11px 0;border-top:1px solid var(--line);
+  }
+  ul.stations li:first-child{border-top:0;}
+  .rank{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+    background:var(--chip);color:var(--navy);font-weight:800;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .info{flex:1 1 auto;min-width:0;}
+  .sname{font-size:17px;font-weight:800;line-height:1.35;}
+  .sbrand{font-size:14px;color:#8b95a3;font-weight:700;}
+  .saddr{font-size:15px;color:var(--ink-soft);margin-top:2px;}
+  .sphone{font-size:15px;margin-top:2px;}
+  .sphone a{color:var(--navy);text-decoration:none;font-weight:700;}
+  .price{
+    flex:0 0 auto;text-align:right;font-size:25px;font-weight:800;
+    letter-spacing:-0.02em;white-space:nowrap;
+  }
+  .price small{font-size:13px;font-weight:700;color:var(--ink-soft);display:block;}
+
+  footer{font-size:13px;color:#7a8492;line-height:1.7;margin-top:20px;padding:0 4px;}
+  footer a{color:#5b6674;}
+  .fnote{
+    text-align:center;font-size:16px;color:var(--navy);font-weight:700;
+    background:var(--chip);border-radius:14px;padding:12px;margin-bottom:14px;
+  }
+  .loading{color:var(--ink-soft);font-size:16px;text-align:center;padding:30px 0;}
+  #json{display:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">매일 아침 8시 · 가족 모두 함께 보는 페이지</div>
+    <h1>☀️ 횡성 가족 아침 브리핑</h1>
+    <div class="date" id="dateLabel">불러오는 중…</div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="app"><div class="loading">브리핑을 불러오고 있습니다…</div></div>
+</div>
+
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function gradeClass(grade){
+  if(!grade) return "mid";
+  if(grade.indexOf("좋")===0) return "good";
+  if(grade.indexOf("나쁨")>=0) return "bad";
+  if(grade.indexOf("보통")>=0) return "mid";
+  if(grade.indexOf("매우")>=0) return "bad";
+  return "mid";
+}
+
+function render(d){
+  document.getElementById("dateLabel").textContent = d.date_label || "";
+  const t = d.updated_at ? new Date(d.updated_at) : null;
+  document.getElementById("stamp").textContent = t
+    ? "업데이트 " + t.toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"2-digit",minute:"2-digit"})
+    : "";
+
+  const w = d.weather || {};
+  const now = w.now || {};
+  const dust = w.dust || {};
+  const tm = w.tomorrow || {};
+  const da = w.dayafter || {};
+  const fx = d.fx || {};
+  const tr = d.traffic || {};
+  const fuel = d.fuel || {};
+
+  const fxCls = (fx.direction === "down") ? "down" : "up";
+  const fxArrow = (fx.direction === "down") ? "▼" : "▲";
+  const fxNum = (typeof fx.change === "number")
+    ? (fx.direction === "down" ? "-" : "+") + Math.abs(fx.change).toFixed(1)
+    : esc(fx.change);
+
+  const trafficHtml = (tr.items || []).map(it=>{
+    const bcls = it.badge === "원활" ? "ok" : (it.badge === "정체" ? "care" : "slow");
+    return `<div class="traffic-item">
+      <div class="thead"><span class="r">${esc(it.road)}</span><span class="badge ${bcls}">${esc(it.badge)}</span></div>
+      <div class="tstat">${esc(it.status)}</div>
+      ${it.detail ? `<div class="tdetail">${esc(it.detail)}</div>` : ""}
+      ${it.incident ? `<div class="tinc">${esc(it.incident)}</div>` : ""}
+    </div>`;
+  }).join("");
+
+  const stationHtml = (arr)=> (arr||[]).map(s=>`
+    <li>
+      <div class="rank">${esc(s.rank)}</div>
+      <div class="info">
+        <div class="sname">${esc(s.name)}</div>
+        <div class="sbrand">${esc(s.brand)}</div>
+        <div class="saddr">${esc(s.address)}</div>
+        ${s.phone ? `<div class="sphone"><a href="tel:${esc(String(s.phone).replace(/[^0-9+]/g,""))}">☎ ${esc(s.phone)}</a></div>` : ""}
+      </div>
+      <div class="price">${esc(s.price)}<small>원/L</small></div>
+    </li>`).join("");
+
+  const newsHtml = (d.news||[]).map(n=>`
+    <li>
+      <div class="ntitle">${esc(n.title)}</div>
+      <div class="nsum">${esc(n.summary)}</div>
+      ${n.source ? `<div class="nsrc">${esc(n.source)}</div>` : ""}
+    </li>`).join("");
+
+  document.getElementById("app").innerHTML = `
+    <section class="card">
+      <h2><span class="no">1</span>횡성읍 날씨 · 미세먼지</h2>
+      <div class="nowline">
+        <div class="temp">${esc(now.temp)}<small>°C</small></div>
+        <div class="cond">${esc(now.condition)}
+          <span>체감 ${esc(now.feels)}°C · 습도 ${esc(now.humidity)}%</span>
+          <span>${esc(now.wind||"")}</span>
+        </div>
+      </div>
+      <div class="hl">
+        <div>최저 <b>${esc(w.low)}°</b></div>
+        <div>최고 <b>${esc(w.high)}°</b></div>
+        <div>강수확률 <b>${esc(w.precip)}%</b></div>
+      </div>
+      <div class="chips">
+        <span>${esc(w.sky||"")}</span>
+        <span>일출 ${esc(w.sunrise||"")}</span>
+        <span>일몰 ${esc(w.sunset||"")}</span>
+      </div>
+      ${w.comment ? `<div class="note">${esc(w.comment)}</div>` : ""}
+      <div class="dust">
+        <div class="row">미세먼지 PM10 <b>${esc(dust.pm10)}</b> ㎍/㎥
+          <span class="grade ${gradeClass(dust.pm10_grade)}">${esc(dust.pm10_grade)}</span></div>
+        <div class="row">초미세먼지 PM2.5 <b>${esc(dust.pm25)}</b> ㎍/㎥
+          <span class="grade ${gradeClass(dust.pm25_grade)}">${esc(dust.pm25_grade)}</span></div>
+        <div class="nsrc" style="font-size:13px;color:#8b95a3;margin-top:6px;">${esc(dust.station||"")} · ${esc(dust.observed||"")} 관측</div>
+        ${dust.comment ? `<div class="note">${esc(dust.comment)}</div>` : ""}
+      </div>
+      <div class="forecast">
+        <div>
+          <div class="d">내일 ${esc(tm.date||"")}</div>
+          <div class="v">${esc(tm.condition||"")} ${esc(tm.low)}° / ${esc(tm.high)}°</div>
+          <div class="s">강수 ${esc(tm.precip)}% · ${esc(tm.comment||"")}</div>
+        </div>
+        <div>
+          <div class="d">모레 ${esc(da.date||"")}</div>
+          <div class="v">${esc(da.condition||"")} ${esc(da.low)}° / ${esc(da.high)}°</div>
+          <div class="s">강수 ${esc(da.precip)}% · ${esc(da.comment||"")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">2</span>오늘의 주요 뉴스</h2>
+      <ol class="news">${newsHtml}</ol>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">3</span>원/달러 환율</h2>
+      <div class="big">
+        <div class="num">${esc(fx.rate)}</div><div class="unit">${esc(fx.unit||"원")}</div>
+        <div class="${fxCls}">${fxArrow} ${fxNum} (${esc(fx.percent)}%)</div>
+      </div>
+      <div class="note">전일 종가 ${esc(fx.previous)}원 · 은행 매매기준율 ${esc(fx.base_rate)}원</div>
+      ${fx.comment ? `<div class="note">${esc(fx.comment)}</div>` : ""}
+    </section>
+
+    <section class="card">
+      <h2><span class="no">4</span>고속도로 상황 <span style="font-size:14px;font-weight:700;color:#8b95a3;">${esc(tr.as_of)} 기준</span></h2>
+      ${trafficHtml}
+      ${tr.comment ? `<div class="note">${esc(tr.comment)}</div>` : ""}
+    </section>
+
+    <section class="card">
+      <h2><span class="no">5</span>횡성 기름값 최저가</h2>
+
+      <div class="fuel-sub">
+        <h3>경유 최저 TOP 3</h3>
+        <div class="avg">횡성군 평균 ${esc(fuel.diesel_avg)}원/L · ${esc(fuel.as_of)}</div>
+        <ul class="stations">${stationHtml(fuel.diesel)}</ul>
+        ${fuel.diesel_extra ? `<div class="note" style="font-size:15px;">${esc(fuel.diesel_extra)}</div>` : ""}
+      </div>
+
+      <div class="fuel-sub">
+        <h3>등유(실내등유) 최저 TOP 3</h3>
+        <div class="avg">횡성군 평균 ${esc(fuel.kerosene_avg)}원/L · ${esc(fuel.as_of)}</div>
+        <ul class="stations">${stationHtml(fuel.kerosene)}</ul>
+        ${fuel.kerosene_extra ? `<div class="note" style="font-size:15px;">${esc(fuel.kerosene_extra)}</div>` : ""}
+      </div>
+
+      ${fuel.comment ? `<div class="note">${esc(fuel.comment)}</div>` : ""}
+    </section>
+
+    <div class="fnote">${esc(d.footer_note || "")}</div>
+
+    <footer>
+      날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">&#xF8FF; Weather</a> ·
+      미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a> ·
+      유가 <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷(한국석유공사)</a> ·
+      도로 <a href="https://www.roadplus.co.kr/" target="_blank" rel="noopener">로드플러스(한국도로공사)</a> ·
+      뉴스 연합뉴스·MBC·세계일보<br>
+      환율은 서울외환시장 주간거래 종가, 유가는 오피넷 공시가 기준이며 실제 결제가와 다를 수 있습니다.
+    </footer>
+  `;
+}
+
+function fail(){
+  document.getElementById("app").innerHTML =
+    '<div class="card"><div class="loading">브리핑을 불러오지 못했습니다.<br>잠시 뒤 새로고침해 주세요.<br><br>'
+    + '<a href="./" style="color:#0f3d6e;font-weight:800;">새로고침</a></div></div>';
+}
+
+// data.json 은 매일 아침 새로 갈아끼웁니다. 캐시에 남은 옛 파일을 쓰지 않도록 쿼리를 붙입니다.
+fetch("morning-data.json?v=" + Date.now(), {cache:"no-store"})
+  .then(r => { if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+  .then(render)
+  .catch(()=>{
+    fetch("morning-data.json").then(r=>r.json()).then(render).catch(fail);
+  });
+</script>
+</body>
+</html>
