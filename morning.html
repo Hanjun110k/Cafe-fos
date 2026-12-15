@@ -133,6 +133,7 @@
   .tstat{font-size:17px;font-weight:700;margin-top:6px;}
   .tdetail{font-size:16px;color:#333b46;margin-top:4px;}
   .tinc{font-size:15px;color:#8a5300;background:#fff8e8;border-radius:10px;padding:8px 11px;margin-top:8px;}
+  .tinc.calm{color:#0b5f3a;background:#eef8f2;}
 
   /* 주유소 */
   .fuel-sub{margin-top:6px;}
@@ -226,7 +227,7 @@ function render(d){
       <div class="thead"><span class="r">${esc(it.road)}</span><span class="badge ${bcls}">${esc(it.badge)}</span></div>
       <div class="tstat">${esc(it.status)}</div>
       ${it.detail ? `<div class="tdetail">${esc(it.detail)}</div>` : ""}
-      ${it.incident ? `<div class="tinc">${esc(it.incident)}</div>` : ""}
+      ${it.incident ? `<div class="tinc ${/없음|없다/.test(it.incident) ? "calm" : ""}">${esc(it.incident)}</div>` : ""}
     </div>`;
   }).join("");
 
