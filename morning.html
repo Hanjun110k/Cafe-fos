@@ -69,11 +69,11 @@
   }
 
   /* 날씨 */
-  .nowline{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .nowline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
   .temp{font-size:64px;font-weight:800;line-height:1;letter-spacing:-0.03em;flex:0 0 auto;}
-  .temp small{font-size:24px;font-weight:700;margin-left:2px;}
-  .cond{font-size:23px;font-weight:800;line-height:1.3;}
-  .cond span{display:block;font-size:15px;color:var(--ink-soft);font-weight:600;line-height:1.5;}
+  .temp small{font-size:26px;font-weight:700;margin-left:2px;}
+  .cond{font-size:26px;font-weight:800;}
+  .nowmeta{font-size:16px;color:var(--ink-soft);margin-top:8px;}
   .hl{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
   .hl div{
     background:var(--chip);border-radius:12px;padding:10px 14px;
@@ -254,11 +254,9 @@ function render(d){
       <h2><span class="no">1</span>횡성읍 날씨 · 미세먼지</h2>
       <div class="nowline">
         <div class="temp">${esc(now.temp)}<small>°C</small></div>
-        <div class="cond">${esc(now.condition)}
-          <span>체감 ${esc(now.feels)}°C · 습도 ${esc(now.humidity)}%</span>
-          <span>${esc(now.wind||"")}</span>
-        </div>
+        <div class="cond">${esc(now.condition)}</div>
       </div>
+      <div class="nowmeta">체감 ${esc(now.feels)}°C · 습도 ${esc(now.humidity)}% · ${esc(now.wind||"")}</div>
       <div class="hl">
         <div>최저 <b>${esc(w.low)}°</b></div>
         <div>최고 <b>${esc(w.high)}°</b></div>
