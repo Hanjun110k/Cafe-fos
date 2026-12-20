@@ -683,6 +683,11 @@
     let seenMsgIds = new Set();
     let lastKnownOrderIds = new Set(orders.map(o => o.id));
     let isBackendAvailable = true;
+    // ntfy.sh rate limit (60 requests / 5 min per IP) safe sync settings
+    const SYNC_POLL_MS = 60000;
+    const SYNC_MIN_GAP_MS = 15000;
+    let lastNtfyPollAt = 0;
+    let syncPollInFlight = false;
 
     function loadConfig() {
       try {
@@ -1397,7 +1402,7 @@
       showToast("🔔 주문 알림음이 켜졌어요!");
     });
     document.getElementById("kdsRefreshBtn").addEventListener("click", () => {
-      fetchOrdersAndSync();
+      fetchOrdersAndSync(true);
       showToast("주문을 새로 불러왔습니다");
     });
 
@@ -2034,14 +2039,40 @@
     }
 
     // Real-time Sync via ntfy.sh (works across any 2 tablets in external browsers!)
-    function publishSync(payload) {
+    // Returns a Promise; retries up to 2 times (2s, 4s backoff) on network error or 429/5xx.
+    async function publishSync(payload) {
       const topic = encodeURIComponent(config.roomCode);
-      try {
-        fetch(`https://ntfy.sh/${topic}`, {
-          method: "POST",
-          body: JSON.stringify(payload),
-        }).catch(() => {});
-      } catch (e) {}
+      const body = JSON.stringify(payload);
+      const retryDelays = [0, 2000, 4000];
+      for (let attempt = 0; attempt < retryDelays.length; attempt++) {
+        if (retryDelays[attempt] > 0) {
+          await new Promise(r => setTimeout(r, retryDelays[attempt]));
+        }
+        let shouldRetry = false;
+        try {
+          const res = await fetch(`https://ntfy.sh/${topic}`, {
+            method: "POST",
+            body,
+          });
+          if (res.ok) {
+            if (attempt > 0) showToast("전송이 완료됐어요");
+            return true;
+          }
+          // 429 / 5xx are transient -> retry; other 4xx are not
+          shouldRetry = (res.status === 429 || res.status >= 500);
+        } catch (e) {
+          shouldRetry = true;
+        }
+        if (!shouldRetry) {
+          showToast("전송에 실패했어요. 잠시 후 다시 시도해주세요");
+          return false;
+        }
+        if (attempt === 0) {
+          showToast("전송 지연 중... 잠시 후 자동 재시도해요");
+        }
+      }
+      showToast("전송에 실패했어요. 네트워크 확인 후 다시 시도해주세요");
+      return false;
     }
 
     function handleSyncMessage(raw) {
@@ -2102,39 +2133,55 @@
       }
     }
 
-    async function fetchOrdersAndSync() {
-      // 1. Try Pickle backend
+    async function fetchOrdersAndSync(force) {
+      if (syncPollInFlight) return;
+      syncPollInFlight = true;
       try {
-        const res = await fetch("api/state");
-        if (res.ok) {
-          const data = await res.json();
-          if (data.ok) {
-            if (Array.isArray(data.orders)) {
-              data.orders.forEach(o => upsertOrder(o, true));
+        // 1. Try Pickle backend (skip on static GitHub Pages where no backend exists)
+        if (isBackendAvailable) {
+          try {
+            const res = await fetch("api/state");
+            if (res.ok) {
+              const data = await res.json();
+              if (data.ok) {
+                if (Array.isArray(data.orders)) {
+                  data.orders.forEach(o => upsertOrder(o, true));
+                }
+                if (data.settings && data.settings.menu) {
+                  config.storeName = data.settings.store_name || config.storeName;
+                  config.payNote = data.settings.pay_note || config.payNote;
+                  if (data.settings.qr_image) config.qrImage = data.settings.qr_image;
+                  if (data.settings.menu.length) config.menu = data.settings.menu;
+                  saveConfigLocal();
+                  renderMenu();
+                }
+              }
+            } else {
+              isBackendAvailable = false;
             }
-            if (data.settings && data.settings.menu) {
-              config.storeName = data.settings.store_name || config.storeName;
-              config.payNote = data.settings.pay_note || config.payNote;
-              if (data.settings.qr_image) config.qrImage = data.settings.qr_image;
-              if (data.settings.menu.length) config.menu = data.settings.menu;
-              saveConfigLocal();
-              renderMenu();
-            }
+          } catch (e) {
+            isBackendAvailable = false;
           }
         }
-      } catch (e) {}
 
-      // 2. Also poll recent ntfy messages (last 10m)
-      try {
-        const topic = encodeURIComponent(config.roomCode);
-        const res = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=12h`);
-        if (res.ok) {
-          const text = await res.text();
-          text.trim().split("\n").forEach(line => {
-            if (line) handleSyncMessage(line);
-          });
+        // 2. Also poll recent ntfy messages (backup for SSE), throttled to respect rate limit
+        const now = Date.now();
+        if (force || now - lastNtfyPollAt >= SYNC_MIN_GAP_MS) {
+          lastNtfyPollAt = now;
+          try {
+            const topic = encodeURIComponent(config.roomCode);
+            const res = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=12h`);
+            if (res.ok) {
+              const text = await res.text();
+              text.trim().split("\n").forEach(line => {
+                if (line) handleSyncMessage(line);
+              });
+            }
+          } catch (e) {}
         }
-      } catch (e) {}
+      } finally {
+        syncPollInFlight = false;
+      }
     }
 
     // Init
@@ -2156,10 +2203,11 @@
       renderMenu();
       renderCart();
       connectSyncStream();
-      fetchOrdersAndSync();
-      setInterval(fetchOrdersAndSync, 8000);
+      fetchOrdersAndSync(true);
+      // Backup poll every 60s (2 tablets x 5 req / 5 min = 10 req, well under ntfy's 60/5min limit)
+      setInterval(() => fetchOrdersAndSync(false), SYNC_POLL_MS);
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) fetchOrdersAndSync();
+        if (!document.hidden) fetchOrdersAndSync(false);
       });
     })();
   </script>
