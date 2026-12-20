@@ -683,7 +683,9 @@
     let seenMsgIds = new Set();
     let lastKnownOrderIds = new Set(orders.map(o => o.id));
     let isBackendAvailable = true;
-    // ntfy.sh rate limit (60 requests / 5 min per IP) safe sync settings
+    // Shared public ntfy server (ntfy.sh blocks browser requests with an Origin header: HTTP 403)
+    const SYNC_BASE_URL = "https://ntfy.adminforge.de";
+    // Rate limit (60 requests / 5 min per IP) safe sync settings
     const SYNC_POLL_MS = 60000;
     const SYNC_MIN_GAP_MS = 15000;
     let lastNtfyPollAt = 0;
@@ -1162,7 +1164,7 @@
       });
     });
 
-    // Submit Order -> Backend + ntfy.sh real-time sync
+    // Submit Order -> Backend + ntfy real-time sync
     document.getElementById("confirmOrderBtn").addEventListener("click", async () => {
       if (!cart.length) return;
       const btn = document.getElementById("confirmOrderBtn");
@@ -1212,7 +1214,7 @@
         };
       }
 
-      // 3. Save locally & broadcast to external tablet via ntfy.sh
+      // 3. Save locally & broadcast to external tablet via ntfy
       upsertOrder(orderObj, false);
       publishSync({ type: "ORDER_NEW", order: orderObj });
 
@@ -2038,7 +2040,7 @@
       });
     }
 
-    // Real-time Sync via ntfy.sh (works across any 2 tablets in external browsers!)
+    // Real-time Sync via ntfy.adminforge.de (works across any 2 tablets in external browsers!)
     // Returns a Promise; retries up to 2 times (2s, 4s backoff) on network error or 429/5xx.
     async function publishSync(payload) {
       const topic = encodeURIComponent(config.roomCode);
@@ -2050,7 +2052,7 @@
         }
         let shouldRetry = false;
         try {
-          const res = await fetch(`https://ntfy.sh/${topic}`, {
+          const res = await fetch(`${SYNC_BASE_URL}/${topic}`, {
             method: "POST",
             body,
           });
@@ -2117,7 +2119,7 @@
       }
       const topic = encodeURIComponent(config.roomCode);
       try {
-        eventSource = new EventSource(`https://ntfy.sh/${topic}/sse`);
+        eventSource = new EventSource(`${SYNC_BASE_URL}/${topic}/sse`);
         eventSource.onopen = () => {
           badge.textContent = "● 실시간 연결됨";
           badge.classList.remove("warn");
@@ -2170,7 +2172,7 @@
           lastNtfyPollAt = now;
           try {
             const topic = encodeURIComponent(config.roomCode);
-            const res = await fetch(`https://ntfy.sh/${topic}/json?poll=1&since=12h`);
+            const res = await fetch(`${SYNC_BASE_URL}/${topic}/json?poll=1&since=12h`);
             if (res.ok) {
               const text = await res.text();
               text.trim().split("\n").forEach(line => {
@@ -2204,7 +2206,7 @@
       renderCart();
       connectSyncStream();
       fetchOrdersAndSync(true);
-      // Backup poll every 60s (2 tablets x 5 req / 5 min = 10 req, well under ntfy's 60/5min limit)
+      // Backup poll every 60s (2 tablets x 5 req / 5 min = 10 req, well under the server's 60/5min limit)
       setInterval(() => fetchOrdersAndSync(false), SYNC_POLL_MS);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) fetchOrdersAndSync(false);
