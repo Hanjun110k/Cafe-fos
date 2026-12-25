@@ -1,11 +1,23 @@
 {
-  "updated_at": "2026-12-25 22:15 KST",
+  "updated_at": "2026-12-25 22:22 KST",
   "campus_name": "행복에프앤씨 교육장 (마곡중앙8로5길 53)",
   "campus_coords": "37.5658604615576, 126.837788062492",
   "platforms": [
-    { "name": "당근부동산", "status": "active", "note": "강서구 조건 필터 확인 완료 (6건 정리)" },
-    { "name": "피터팬", "status": "pending", "note": "탐색 중" },
-    { "name": "네이버 부동산", "status": "pending", "note": "탐색 중" }
+    {
+      "name": "당근부동산",
+      "status": "active",
+      "note": "강서구 6평+·보증금≤500만 기준 3건 (보증금 400~500 구간 추가 확인 예정)"
+    },
+    {
+      "name": "피터팬",
+      "status": "pending",
+      "note": "탐색 중"
+    },
+    {
+      "name": "네이버 부동산",
+      "status": "pending",
+      "note": "탐색 중"
+    }
   ],
   "listings": [
     {
@@ -38,7 +50,13 @@
       "note_tone": "warn",
       "note": "총 월세 가장 낮고 6.9평 남동향 · 22분! 단, 상세에 '참고 이미지' 안내가 있어 실매물·채광·입주일(1/15~18) 전화 확인 필요.",
       "url": "https://realty.daangn.com/articles/5322925",
-      "is_new": false
+      "is_new": false,
+      "images": [
+        "./room-imgs/daangn-5322925-1.jpg",
+        "./room-imgs/daangn-5322925-2.jpg",
+        "./room-imgs/daangn-5322925-3.jpg",
+        "./room-imgs/daangn-5322925-4.jpg"
+      ]
     },
     {
       "id": "daangn-5220968",
@@ -70,103 +88,13 @@
       "note_tone": "warn",
       "note": "6.2평 남동향 3층 · 22분 · 총 45만원. 제2종 근린생활시설이라 전입신고·보증보험 조건 및 1/15~20 입주일 확인 필요.",
       "url": "https://realty.daangn.com/articles/5220968",
-      "is_new": false
-    },
-    {
-      "id": "daangn-4135536",
-      "platform": "당근부동산",
-      "dong": "내발산동",
-      "title": "새누리빌딩 · 남향 5.2평 원룸 (위반건축물 없음)",
-      "deposit": 300,
-      "monthly": 46,
-      "manage_fee": 4,
-      "total_monthly": 50,
-      "area_pyeong": 5.2,
-      "area_m2": 17.45,
-      "floor": "2층 / 4층",
-      "direction": "남향",
-      "move_in": "즉시 입주 가능",
-      "move_in_group": "jan",
-      "commute_min": 23,
-      "commute_label": "대중교통",
-      "address": "서울특별시 강서구 우장산로4길 59",
-      "built": "2010년 (2종 근생)",
-      "building_use": "제2종 근린생활시설",
-      "violation": false,
-      "options": "세탁기, 냉장고, 에어컨, 인덕션",
-      "posted": "끌올 22일 전",
-      "broker": "부자주택공인중개사사무소",
-      "phone": "",
-      "fit_label": "추천 후보",
-      "fit_tone": "good",
-      "note_tone": "warn",
-      "note": "2010년식 남향 · 위반건축물 해당없음 · 23분 · 즉시입주. 끌올 22일 전이라 거래 가능 여부 확인 필요 (근생 전입신고 확인).",
-      "url": "https://realty.daangn.com/articles/4135536",
-      "is_new": false
-    },
-    {
-      "id": "daangn-5164213",
-      "platform": "당근부동산",
-      "dong": "공항동",
-      "title": "남향 5.1평 3층 최상층 원룸 (1/15 입주 딱 맞음)",
-      "deposit": 300,
-      "monthly": 45,
-      "manage_fee": 6,
-      "total_monthly": 51,
-      "area_pyeong": 5.1,
-      "area_m2": 17.0,
-      "floor": "3층 / 3층",
-      "direction": "남향",
-      "move_in": "2027/01/15 이후",
-      "move_in_group": "jan",
-      "commute_min": 30,
-      "commute_label": "지하철 우선",
-      "address": "서울특별시 강서구 남부순환로11길 55",
-      "built": "2012년 (단독주택)",
-      "building_use": "단독주택",
-      "violation": null,
-      "options": "세탁기, 냉장고, 에어컨 (침대 없음)",
-      "posted": "끌올 8일 전",
-      "broker": "딱부동산공인중개사사무소",
-      "phone": "",
-      "fit_label": "입주일 딱 맞음",
-      "fit_tone": "good",
-      "note_tone": "info",
-      "note": "1/15 입주 · 2012년식 단독주택 남향 최상층 · 관리비에 인터넷/TV/수도 포함. 지하철 우선 기준 딱 30분.",
-      "url": "https://realty.daangn.com/articles/5164213",
-      "is_new": false
-    },
-    {
-      "id": "daangn-4944500",
-      "platform": "당근부동산",
-      "dong": "공항동",
-      "title": "5.5평 즉시입주 원룸 (총 45만)",
-      "deposit": 300,
-      "monthly": 40,
-      "manage_fee": 5,
-      "total_monthly": 45,
-      "area_pyeong": 5.5,
-      "area_m2": 18.18,
-      "floor": "2층 / 3층",
-      "direction": "북서향",
-      "move_in": "즉시 입주 가능",
-      "move_in_group": "jan",
-      "commute_min": 27,
-      "commute_label": "지하철 우선",
-      "address": "서울특별시 강서구 남부순환로11가길 82",
-      "built": "1988년 (2종 근생)",
-      "building_use": "제2종 근린생활시설",
-      "violation": null,
-      "options": "세탁기, 냉장고, 에어컨, 인덕션",
-      "posted": "끌올 14일 전",
-      "broker": "강서제일부동산공인중개사사무소",
-      "phone": "02-2666-5866",
-      "fit_label": "채광 주의",
-      "fit_tone": "warn",
-      "note_tone": "warn",
-      "note": "총 45만원·27분·즉시입주지만 북서향이라 채광 확인 필요. 일부 AI 연출 이미지 안내 있음.",
-      "url": "https://realty.daangn.com/articles/4944500",
-      "is_new": false
+      "is_new": false,
+      "images": [
+        "./room-imgs/daangn-5220968-1.jpg",
+        "./room-imgs/daangn-5220968-2.jpg",
+        "./room-imgs/daangn-5220968-3.jpg",
+        "./room-imgs/daangn-5220968-4.jpg"
+      ]
     },
     {
       "id": "daangn-5236336",
@@ -198,7 +126,13 @@
       "note_tone": "danger",
       "note": "통학 21분·남향·발코니로 조건 좋지만 ① 입주가 2월 초(약 2주 늦음) ② 위반건축물 해당 ③ 관리비 17만원(수도·인터넷 포함) 확인 필요.",
       "url": "https://realty.daangn.com/articles/5236336",
-      "is_new": false
+      "is_new": false,
+      "images": [
+        "./room-imgs/daangn-5236336-1.jpg",
+        "./room-imgs/daangn-5236336-2.jpg",
+        "./room-imgs/daangn-5236336-3.jpg",
+        "./room-imgs/daangn-5236336-4.jpg"
+      ]
     }
   ]
 }
