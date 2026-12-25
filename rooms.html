@@ -25,6 +25,7 @@
     --daangn-bg:#fff1eb; --daangn-tx:#c2410c;
     --peter-bg:#eff6ff; --peter-tx:#1d4ed8;
     --naver-bg:#ecfdf5; --naver-tx:#047857;
+    --zigbang-bg:#fef3c7; --zigbang-tx:#b45309;
   }
   *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
   html,body{margin:0;padding:0;}
@@ -126,6 +127,7 @@
   .b-daangn{background:var(--daangn-bg);color:var(--daangn-tx);}
   .b-peter{background:var(--peter-bg);color:var(--peter-tx);}
   .b-naver{background:var(--naver-bg);color:var(--naver-tx);}
+  .b-zigbang{background:var(--zigbang-bg);color:var(--zigbang-tx);}
   .b-good{background:var(--good-bg);color:var(--good-tx);}
   .b-warn{background:var(--warn-bg);color:var(--warn-tx);}
   .b-bad{background:var(--bad-bg);color:var(--bad-tx);}
@@ -216,6 +218,7 @@
       <button class="tab active" data-platform="all">전체</button>
       <button class="tab" data-platform="당근부동산">당근부동산</button>
       <button class="tab" data-platform="피터팬">피터팬</button>
+      <button class="tab" data-platform="직방">직방</button>
       <button class="tab" data-platform="네이버 부동산">네이버 부동산</button>
     </div>
     <div class="filter-row">
@@ -264,6 +267,7 @@ function platformClass(p){
   if(p === '당근부동산') return 'b-daangn';
   if(p === '피터팬') return 'b-peter';
   if(p === '네이버 부동산') return 'b-naver';
+  if(p === '직방') return 'b-zigbang';
   return 'b-neutral';
 }
 
