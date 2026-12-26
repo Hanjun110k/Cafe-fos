@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-26 10:40 KST",
+  "updated_at": "2026-12-26 14:40 KST",
   "campus_name": "행복에프앤씨 교육장 (마곡중앙8로5길 53)",
   "campus_coords": "37.5658604615576, 126.837788062492",
   "platforms": [
     {
       "name": "당근부동산",
       "status": "active",
-      "note": "6평+·보증금≤500만 기준 8건 (사진 포함)"
+      "note": "6평+·보증금≤500만 기준 9건 (사진 포함)"
     },
     {
       "name": "피터팬",
@@ -25,6 +25,41 @@
     }
   ],
   "listings": [
+    {
+      "id": "daangn-5297092",
+      "platform": "당근부동산",
+      "dong": "공항동",
+      "title": "송정역 도보 5분 · 6평 초저가 원룸 1층 (수도 포함 총 35만)",
+      "deposit": 500,
+      "monthly": 34,
+      "manage_fee": 1,
+      "total_monthly": 35,
+      "area_pyeong": 6.0,
+      "area_m2": 20.0,
+      "floor": "1층 / 3층",
+      "direction": "서향",
+      "move_in": "즉시 입주 가능",
+      "move_in_group": "jan",
+      "commute_min": 24,
+      "commute_label": "지하철 우선",
+      "address": "서울특별시 강서구 공항대로8길 61",
+      "built": "1976년 (50년차·단독)",
+      "building_use": "단독주택",
+      "violation": null,
+      "options": "세탁기, 냉장고, 에어컨, 가스레인지",
+      "posted": "17일 전",
+      "broker": "프라임공인중개사사무소",
+      "phone": "010-2493-6861",
+      "fit_label": "초저가·연식/대체사진 주의",
+      "fit_tone": "warn",
+      "note_tone": "warn",
+      "note": "기존 공항동 500/34(3층 근생, daangn-5297341)와 같은 건물의 1층 단독주택 호실! 관리비(수도 포함) 총 35만원 · 24분. 단, 1976년(50년차)·서향·1층이고 사진은 같은 건물 다른 호실 대체 사진이라 실제 방 영상·단열·전입신고 확인 필요.",
+      "url": "https://realty.daangn.com/articles/5297092",
+      "is_new": true,
+      "images": [
+        "./room-imgs/daangn-5297092-1.jpg"
+      ]
+    },
     {
       "id": "daangn-5461022",
       "platform": "당근부동산",
@@ -55,7 +90,7 @@
       "note_tone": "warn",
       "note": "7.4평 남동향 분리형(방+주방) · 500/25(관리비 0)·전입신고 가능·위반 없음·24분! 단, 1993년식 구축·주차 불가·세탁기 둘 공간 협소(빨래방 이용)·기본 옵션(냉장고/에어컨 등) 없음 주의.",
       "url": "https://realty.daangn.com/articles/5461022",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "./room-imgs/daangn-5461022-1.jpg",
         "./room-imgs/daangn-5461022-2.jpg",
