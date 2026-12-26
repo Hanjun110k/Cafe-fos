@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-25 22:55 KST",
+  "updated_at": "2026-12-26 10:40 KST",
   "campus_name": "행복에프앤씨 교육장 (마곡중앙8로5길 53)",
   "campus_coords": "37.5658604615576, 126.837788062492",
   "platforms": [
     {
       "name": "당근부동산",
       "status": "active",
-      "note": "6평+·보증금≤500만 기준 7건 (사진 포함)"
+      "note": "6평+·보증금≤500만 기준 8건 (사진 포함)"
     },
     {
       "name": "피터팬",
@@ -25,6 +25,44 @@
     }
   ],
   "listings": [
+    {
+      "id": "daangn-5461022",
+      "platform": "당근부동산",
+      "dong": "화곡동",
+      "title": "까치산역3분 일부수리 넓은 원룸 주방 1.5층 월세",
+      "deposit": 500,
+      "monthly": 25,
+      "manage_fee": 0,
+      "total_monthly": 25,
+      "area_pyeong": 7.4,
+      "area_m2": 24.48,
+      "floor": "1/2 (실제 1.5층)",
+      "direction": "남동향",
+      "move_in": "즉시입주",
+      "move_in_group": "immediate",
+      "commute_min": 24,
+      "commute_label": "24분 (5호선 까치산→발산)",
+      "address": "서울특별시 강서구 강서로18길 5-11 (화곡동)",
+      "built": "1993-05-22 (33년차)",
+      "building_use": "다가구주택 (단독주택)",
+      "violation": false,
+      "options": "싱크대, 전자도어락 (세탁기 공간 협소·빨래방 이용)",
+      "posted": "2026-12-23",
+      "broker": "플랜공인중개사사무소",
+      "phone": "",
+      "fit_label": "가성비 분리형",
+      "fit_tone": "good",
+      "note_tone": "warn",
+      "note": "7.4평 남동향 분리형(방+주방) · 500/25(관리비 0)·전입신고 가능·위반 없음·24분! 단, 1993년식 구축·주차 불가·세탁기 둘 공간 협소(빨래방 이용)·기본 옵션(냉장고/에어컨 등) 없음 주의.",
+      "url": "https://realty.daangn.com/articles/5461022",
+      "is_new": true,
+      "images": [
+        "./room-imgs/daangn-5461022-1.jpg",
+        "./room-imgs/daangn-5461022-2.jpg",
+        "./room-imgs/daangn-5461022-3.jpg",
+        "./room-imgs/daangn-5461022-4.jpg"
+      ]
+    },
     {
       "id": "peterpanz-20326625",
       "platform": "피터팬",
@@ -55,7 +93,7 @@
       "note_tone": "ok",
       "note": "공과금 전부 포함·엘리베이터·즉시입주! 후기 3.0(화장실 좁음)",
       "url": "https://www.peterpanz.com/house/20326625",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260407/19152376/69d4e853ec0eb_origin.jpg",
         "https://img.peterpanz.com/photo/20260407/19152376/69d4e8547ddd5_origin.jpg",
@@ -93,7 +131,7 @@
       "note_tone": "ok",
       "note": "가양역 이용 가능·대로변 리모델링·6.65평·남동향",
       "url": "https://www.peterpanz.com/house/20333272",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260408/19157334/69d60cea4b1c3_origin.jpg",
         "https://img.peterpanz.com/photo/20260408/19157334/69d60ceace92a_origin.jpg",
@@ -133,7 +171,7 @@
       "note_tone": "warn",
       "note": "총 48만(보증금 300)·남향·18분(버스 6018, 지하철 26분). 관리비 15만에 전기·가스·수도·난방·인터넷·TV 포함=공과금 올포함. 단, 제2종근생(고시원) 용도·엘리베이터 없음·1992년식·면적은 임대인 제공 근사치 → 전입신고 가능 여부 확인 필수.",
       "url": "https://www.zigbang.com/home/oneroom/items/51709833",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51709833-1.jpg",
         "room-imgs/zigbang-51709833-2.jpg",
@@ -191,7 +229,7 @@
       "note_tone": "good",
       "note": "등촌역 19분·남향·4/4층(최상층)·52만·1993년식. 주차 불가(6대 만차).",
       "url": "https://www.zigbang.com/home/oneroom/items/51764030",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51764030-1.jpg",
         "room-imgs/zigbang-51764030-2.jpg",
@@ -250,7 +288,7 @@
       "note_tone": "good",
       "note": "등촌역 19분·남동향·3/5층·엘리베이터·2019년식 신축급·50/46+8=54. 보증금 조절 가능. 단, 다중주택·주차 2대(자리 확인 필요)·등촌역 도보 5분.",
       "url": "https://www.zigbang.com/home/oneroom/items/51800515",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51800515-1.jpg",
         "room-imgs/zigbang-51800515-2.jpg",
@@ -309,7 +347,7 @@
       "note_tone": "good",
       "note": "등촌역 20분·남동향·2/3층·53만·2019년식·즉시입주조율. 주차 불가·엘리베이터 없음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51800494",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51800494-1.jpg",
         "room-imgs/zigbang-51800494-2.jpg",
@@ -366,7 +404,7 @@
       "note_tone": "danger",
       "note": "통학 20분 최단·즉시입주·6.3평이지만 ① 위반건축물 등재 ② 서향(채광 확인) ③ 총 54만원.",
       "url": "https://realty.daangn.com/articles/5366278",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "./room-imgs/daangn-5366278-1.jpg",
         "./room-imgs/daangn-5366278-2.jpg",
@@ -406,7 +444,7 @@
       "note_tone": "danger",
       "note": "방화동(방신시장)·신방화역 20분·20.9㎡(6.3평)·3/4층·54만(관리비 4만 저렴). ⚠위반건축물 등재·서향(채광 주의)·인터넷/TV 별도·1999년식·주차 불가.",
       "url": "https://www.zigbang.com/home/oneroom/items/51787332",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51787332-1.jpg",
         "room-imgs/zigbang-51787332-2.jpg",
@@ -579,7 +617,7 @@
       "note_tone": "warn",
       "note": "화곡역 22분·남서향·3/4층·50만·2010년식. 제2종근생(고시원-5호실)·엘리베이터 없음·주차 자리 없음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51494252",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51494252-1.jpg",
         "room-imgs/zigbang-51494252-2.jpg",
@@ -638,7 +676,7 @@
       "note_tone": "warn",
       "note": "화곡역 22분·23.85㎡(7.2평) 가장 넓음·남서향·2/3층·53만·1997년식. 사무소 용도(전입신고 확인)·주차 불가·엘리베이터 없음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51602157",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51602157-1.jpg",
         "room-imgs/zigbang-51602157-2.jpg",
@@ -697,7 +735,7 @@
       "note_tone": "warn",
       "note": "오늘(12/25) 등록 신규·화곡역 23분·남향·3/6층·엘리베이터·2010년식·관리비 12만에 가스·난방·수도·인터넷·TV 포함. 제2종근생(고시원-5호실) 용도 → 전입신고 확인.",
       "url": "https://www.zigbang.com/home/oneroom/items/51838673",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51838673-1.jpg",
         "room-imgs/zigbang-51838673-2.jpg",
@@ -754,7 +792,7 @@
       "note_tone": "ok",
       "note": "우장산 도보 가능·6.5평·남서향·즉시입주",
       "url": "https://www.peterpanz.com/house/20333228",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260916/19909993/6aaa288ad1b5f_origin.jpg",
         "https://img.peterpanz.com/photo/20260916/19909993/6aaa288b38bd0_origin.jpg",
@@ -792,7 +830,7 @@
       "note_tone": "warn",
       "note": "관리비(수도 포함) 총 월 35만원 최저가 · 24분! 단, 1976년(50년차) 1종 근생 · 서향이라 단열·결로·전입신고 가능 여부 꼭 확인 필요.",
       "url": "https://realty.daangn.com/articles/5297341",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "./room-imgs/daangn-5297341-1.jpg",
         "./room-imgs/daangn-5297341-2.jpg",
@@ -832,7 +870,7 @@
       "note_tone": "danger",
       "note": "까치산역 24분·남향·2/3층·48만·2020년식. ⚠위반건축물 해당(설명에 명시)·엘리베이터 없음·주차 자리 없음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51642489",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51642489-1.jpg",
         "room-imgs/zigbang-51642489-2.jpg",
@@ -889,7 +927,7 @@
       "note_tone": "ok",
       "note": "양천구 신정동·전입신고 가능 표기·남향·4층·즉시입주",
       "url": "https://www.peterpanz.com/house/20333257",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260911/19889314/6aa38e27bd43e_origin.jpg",
         "https://img.peterpanz.com/photo/20260911/19889314/6aa38e2830aa9_origin.jpg",
@@ -929,7 +967,7 @@
       "note_tone": "warn",
       "note": "까치산역 25분·남동향·4/9층·엘리베이터·52만·2010년식·신탁등기(동의서 발급). 제2종근생(학원) 용도·주차 자리 없음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51783502",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51783502-1.jpg",
         "room-imgs/zigbang-51783502-2.jpg",
@@ -988,7 +1026,7 @@
       "note_tone": "danger",
       "note": "까치산역 25분·6.9평·남동향·5/5층(최상층)·54만·보증금 조절 가능. ⚠위반건축물·엘리베이터 없음·면적은 등기상 74.4㎡(1·2호 통등기) 중 일부라 근사치.",
       "url": "https://www.zigbang.com/home/oneroom/items/51700051",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51700051-1.jpg",
         "room-imgs/zigbang-51700051-2.jpg",
@@ -1047,7 +1085,7 @@
       "note_tone": "warn",
       "note": "까치산역 25분·남향·2/9층·엘리베이터·54만·신탁등기. 11/27 등록(한 달 전)·제2종근생(사무소) 용도 → 공실 확인 필요.",
       "url": "https://www.zigbang.com/home/oneroom/items/50892662",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-50892662-1.jpg",
         "room-imgs/zigbang-50892662-2.jpg",
@@ -1104,7 +1142,7 @@
       "note_tone": "warn",
       "note": "건물명 \"한울고시원\"(제2종 근생) → 실제 형태·전입신고 확인 필수",
       "url": "https://www.peterpanz.com/house/20331798",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260310/19001970/69af995d910aa_origin.jpg",
         "https://img.peterpanz.com/photo/20260310/19001970/69af995e173a5_origin.jpg",
@@ -1144,7 +1182,7 @@
       "note_tone": "warn",
       "note": "화곡역 26분·3/4층·55만·2018년식 화이트톤. 서향(채광 주의)·엘리베이터 없음·주차 불가.",
       "url": "https://www.zigbang.com/home/oneroom/items/51830001",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51830001-1.jpg",
         "room-imgs/zigbang-51830001-2.jpg",
@@ -1203,7 +1241,7 @@
       "note_tone": "warn",
       "note": "까치산역 27분·남서향·6/9층·엘리베이터·54만(관리비 17만에 전기·수도·가스·난방 포함, 인터넷/TV 별도). 사무소 용도·2009년식.",
       "url": "https://www.zigbang.com/home/oneroom/items/51264704",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51264704-1.jpg",
         "room-imgs/zigbang-51264704-2.jpg",
@@ -1262,7 +1300,7 @@
       "note_tone": "danger",
       "note": "양천구 신정동·신정역 28분·6.4평·남서/서향·4/7층·엘리베이터·200/30+7=37만(최저가). ⚠위반건축물·체육도장 용도 → 전입신고 확인 필요·주차 불가·1994년식.",
       "url": "https://www.zigbang.com/home/oneroom/items/51717844",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51717844-1.jpg",
         "room-imgs/zigbang-51717844-2.jpg",
@@ -1319,7 +1357,7 @@
       "note_tone": "ok",
       "note": "베란다 채광·남동향·즉시입주 (1977년식)",
       "url": "https://www.peterpanz.com/house/20309193",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20261110/20147082/6af28cc733c67_origin.jpg",
         "https://img.peterpanz.com/photo/20261110/20147082/6af28cc7ac3fc_origin.jpg",
@@ -1357,7 +1395,7 @@
       "note_tone": "ok",
       "note": "올리모델링 큰창·6.46평·주차 2대·보증금 조절 가능",
       "url": "https://www.peterpanz.com/house/20309201",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260407/19150668/69d4ab3a5200a_origin.jpg",
         "https://img.peterpanz.com/photo/20260407/19150668/69d4ab3ad881c_origin.jpg",
@@ -1395,7 +1433,7 @@
       "note_tone": "ok",
       "note": "남향·6평·즉시입주(협의)",
       "url": "https://www.peterpanz.com/house/20305345",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260918/19921171/6aace560569ed_origin.jpg",
         "https://img.peterpanz.com/photo/20260918/19921171/6aace560a86e6_origin.jpg",
@@ -1433,7 +1471,7 @@
       "note_tone": "ok",
       "note": "전입신고 가능·풀옵션·큰길가·수수료 100%↓(확인 12/21)",
       "url": "https://www.peterpanz.com/house/20340953",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20261019/20047461/6ad5b621b78e6_origin.jpg",
         "https://img.peterpanz.com/photo/20261019/20047461/6ad5b62223070_origin.jpg",
@@ -1471,7 +1509,7 @@
       "note_tone": "warn",
       "note": "7.21평 큰방·남동향 (직방 51602157과 동일 건물/유사 매물일 수 있음)",
       "url": "https://www.peterpanz.com/house/20333362",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260916/19910219/6aaa2ee22a85a_origin.jpg",
         "https://img.peterpanz.com/photo/20260916/19910219/6aaa2ee28f404_origin.jpg",
@@ -1509,7 +1547,7 @@
       "note_tone": "warn",
       "note": "6평 남서향 2층 · 단독주택 · 전입신고/확정일자 가능 · 즉시입주 · 28분! 일부 소품·가구는 AI 연출 이미지 안내 있음.",
       "url": "https://realty.daangn.com/articles/4742748",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "./room-imgs/daangn-4742748-1.jpg",
         "./room-imgs/daangn-4742748-2.jpg",
@@ -1549,7 +1587,7 @@
       "note_tone": "warn",
       "note": "화곡역 29분(버스)·남향·5/7층·엘리베이터·50만·2010년식. 제2종근생(고시원)·주차 자리 없음. 지하철 기준 32분(30분 초과) 옵션 있음.",
       "url": "https://www.zigbang.com/home/oneroom/items/51574647",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51574647-1.jpg",
         "room-imgs/zigbang-51574647-2.jpg",
@@ -1605,7 +1643,7 @@
       "note_tone": "ok",
       "note": "후기 5.0·남서향·총 46만 가성비·30분 경계",
       "url": "https://www.peterpanz.com/house/20341251",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20261119/20192017/6afe73d068c5f_origin.jpg",
         "https://img.peterpanz.com/photo/20261119/20192017/6afe73d0a47e4_origin.jpg",
@@ -1643,7 +1681,7 @@
       "note_tone": "ok",
       "note": "후기 5.0(방음·치안·역세권 좋음)·남동향·30분 경계",
       "url": "https://www.peterpanz.com/house/20333316",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "https://img.peterpanz.com/photo/20260916/19909088/6aaa103727dd5_origin.jpg",
         "https://img.peterpanz.com/photo/20260916/19909088/6aaa1037a8be0_origin.jpg",
@@ -1683,7 +1721,7 @@
       "note_tone": "warn",
       "note": "까치산역 30분·남향 양창·주방분리형·2/3층·51만·2017년식·단독주택. 12/31 이후 입주 가능(조율)·엘리베이터 없음·주차 불가.",
       "url": "https://www.zigbang.com/home/oneroom/items/51786873",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51786873-1.jpg",
         "room-imgs/zigbang-51786873-2.jpg",
@@ -1742,7 +1780,7 @@
       "note_tone": "warn",
       "note": "화곡역 30분·남서향·1/3층·엘리베이터·2022년식·단독주택·전입신고·확정일자 가능 명시. ⚠설명에는 \"보증금 1000/월세 45/관리비 5\"로 다른 가격 표기 → 실제 조건 확인 필요. 19.8㎡(5.99평)로 6평 경계.",
       "url": "https://www.zigbang.com/home/oneroom/items/51788487",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "room-imgs/zigbang-51788487-1.jpg",
         "room-imgs/zigbang-51788487-2.jpg",
@@ -1799,7 +1837,7 @@
       "note_tone": "danger",
       "note": "정남향·2011년식·엘리베이터·총 45만으로 컨디션 좋지만 ① 전입신고 불가능 ② 근린생활시설 ③ 평일 08:30 기준 31분 (30분 경계).",
       "url": "https://realty.daangn.com/articles/3649209",
-      "is_new": true,
+      "is_new": false,
       "images": [
         "./room-imgs/daangn-3649209-1.jpg",
         "./room-imgs/daangn-3649209-2.jpg",
