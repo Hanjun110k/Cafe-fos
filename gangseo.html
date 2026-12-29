@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="강서 혜택">
+<title>마곡·강서구 혜택 대시보드</title>
+<meta property="og:title" content="🎁 마곡·강서구 혜택 대시보드">
+<meta property="og:description" content="강서구·마곡에서 한준님이 신청·이용할 수 있는 혜택, 1월 행사·모집, 도서관·헬스 시설을 한눈에">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#12161c;
+    --ink-soft:#4b5563;
+    --line:#dde3ec;
+    --bg:#f2f5f9;
+    --card:#ffffff;
+    --navy:#0f3d6e;
+    --navy-light:#1b5c9b;
+    --chip:#eef3fa;
+    --good-bg:#dcf5e7; --good-tx:#0b5f3a;
+    --warn-bg:#fef3c7; --warn-tx:#92400e;
+    --blue-bg:#dbeafe; --blue-tx:#1e40af;
+    --teal-bg:#ccfbf1; --teal-tx:#115e59;
+    --purple-bg:#ede9fe; --purple-tx:#5b21b6;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:18px;
+    line-height:1.5;
+    letter-spacing:-0.015em;
+    padding:0 0 56px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 14px;}
+
+  header{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-light) 100%);
+    color:#fff;
+    padding:24px 0 20px;
+    margin-bottom:14px;
+  }
+  header .wrap{padding:0 18px;}
+  .kicker{font-size:15px;opacity:.9;font-weight:600;}
+  h1{font-size:27px;margin:4px 0 8px;line-height:1.25;font-weight:800;}
+  .subline{font-size:15.5px;opacity:.95;margin-bottom:4px;}
+  .stamp-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:14.5px;opacity:.95;margin-top:8px;}
+  .refresh-btn{
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32);color:#fff;
+    font-size:14px;font-weight:700;border-radius:999px;padding:3px 11px;cursor:pointer;
+  }
+  .refresh-btn:active{background:rgba(255,255,255,.3);}
+
+  .header-actions{display:flex;gap:9px;margin-top:14px;}
+  .hbtn{
+    flex:1 1 0;text-align:center;text-decoration:none;cursor:pointer;
+    font-size:16px;font-weight:800;padding:12px 10px;border-radius:13px;
+    border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;
+    font-family:inherit;line-height:1.25;
+  }
+  .hbtn.primary{background:#fff;border-color:#fff;color:var(--navy);}
+
+  .howto{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:16px 17px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,61,110,.06);
+  }
+  .howto h2{font-size:18px;margin:0 0 8px;color:var(--navy);font-weight:800;}
+  .howto ol{margin:0 0 8px;padding-left:22px;font-size:16px;}
+  .howto li{margin-bottom:7px;}
+  .howto small{color:var(--ink-soft);}
+  .howto-note{font-size:15px;color:#374151;background:#f8fafc;border:1px solid #e6ecf4;border-radius:12px;padding:10px 12px;margin:8px 0 0;}
+
+  .summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-bottom:13px;
+  }
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:12px 13px;box-shadow:0 1px 3px rgba(15,61,110,.05);
+  }
+  .stat .label{font-size:13.5px;color:var(--ink-soft);font-weight:700;}
+  .stat .val{font-size:24px;font-weight:800;color:var(--navy);margin-top:2px;line-height:1.2;}
+  .stat .sub{font-size:12.5px;color:#6b7280;margin-top:2px;}
+
+  .quick-row{
+    display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;
+  }
+  .quick{
+    text-decoration:none;font-size:15.5px;font-weight:700;color:var(--navy);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+    box-shadow:0 1px 2px rgba(15,61,110,.04);
+  }
+  .quick.rooms{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  .controls{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:12px 13px;margin-bottom:16px;
+    position:sticky;top:0;z-index:20;
+    box-shadow:0 2px 8px rgba(15,61,110,.07);
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;}
+  .tab{
+    border:1px solid var(--line);background:#f8fafc;color:var(--ink-soft);
+    border-radius:999px;padding:8px 13px;font-size:15.5px;font-weight:700;cursor:pointer;
+    font-family:inherit;
+  }
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .tab .cnt{font-size:13px;opacity:.8;margin-left:3px;}
+
+  .section-title{
+    font-size:19px;font-weight:800;color:var(--navy);
+    margin:20px 2px 10px;display:flex;align-items:center;gap:8px;
+  }
+  .section-title:first-child{margin-top:4px;}
+  .section-title .n{font-size:14px;font-weight:800;color:#fff;background:var(--navy);border-radius:999px;padding:1px 9px;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;margin-bottom:14px;
+    box-shadow:0 3px 10px rgba(15,61,110,.07);
+  }
+  .card-body{padding:15px 16px 16px;}
+  .top-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;}
+  .badge{display:inline-block;font-size:14px;font-weight:800;border-radius:8px;padding:3px 10px;}
+  .b-good{background:var(--good-bg);color:var(--good-tx);}
+  .b-warn{background:var(--warn-bg);color:var(--warn-tx);}
+  .b-blue{background:var(--blue-bg);color:var(--blue-tx);}
+  .b-teal{background:var(--teal-bg);color:var(--teal-tx);}
+  .b-cat{background:var(--purple-bg);color:var(--purple-tx);}
+  .b-kind{background:var(--chip);color:var(--navy);}
+  .b-neutral{background:#f1f5f9;color:#334155;}
+
+  .title{font-size:20px;font-weight:800;color:#1f2937;margin:2px 0 6px;line-height:1.33;}
+  .reward{
+    font-size:19px;font-weight:800;color:var(--navy);line-height:1.4;
+    background:var(--chip);border-radius:12px;padding:10px 12px;margin:8px 0 10px;
+  }
+  .meta{
+    font-size:16px;color:#374151;display:grid;gap:5px;
+    background:#f8fafc;border-radius:14px;border:1px solid #e6ecf4;padding:11px 13px;margin:8px 0;
+  }
+  .meta div{line-height:1.45;}
+  .mlabel{
+    display:inline-block;font-size:13px;font-weight:800;color:var(--navy);
+    background:#e6eef8;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px;
+  }
+  .note-box{
+    font-size:15.5px;line-height:1.5;color:#374151;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:12px;padding:10px 12px;margin:10px 0 0;font-weight:600;
+  }
+  .actions{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;}
+  .btn{
+    flex:1 1 120px;text-align:center;text-decoration:none;
+    font-size:16px;font-weight:800;padding:11px 12px;border-radius:13px;
+    border:1.5px solid var(--line);color:var(--ink);background:#fff;
+  }
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff;}
+
+  .empty{text-align:center;padding:36px 16px;color:var(--ink-soft);background:#fff;border-radius:18px;border:1px dashed var(--line);font-size:17px;}
+  .section-box{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:17px 18px;margin-top:18px;font-size:16px;color:#374151;
+  }
+  .section-box h2{font-size:18px;margin:0 0 8px;color:var(--navy);font-weight:800;}
+  .section-box ul{margin:0;padding-left:20px;}
+  .section-box li{margin-bottom:6px;}
+  footer{text-align:center;font-size:14px;color:#6b7280;margin-top:20px;line-height:1.6;}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">2027년 1월 마곡 입성 준비 · 실시간 정리</div>
+    <h1>🎁 마곡·강서구 혜택 대시보드</h1>
+    <div class="subline" id="summaryLine">혜택·행사·도서관·체육시설을 한눈에</div>
+    <div class="stamp-row">
+      <span id="stamp">불러오는 중...</span>
+      <button class="refresh-btn" type="button" id="refreshBtn">🔄 새로고침</button>
+    </div>
+    <div class="header-actions">
+      <a class="hbtn primary" href="rooms.html">🏠 자취방 후보 보기</a>
+      <button class="hbtn" type="button" id="howtoBtn">📱 홈 화면에 추가</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="howto" id="howto" hidden>
+    <h2>📱 아이폰 홈 화면에 바로가기 만들기</h2>
+    <ol>
+      <li><b>Safari</b>로 이 페이지를 열어요. <small>(카카오톡·네이버 등 앱 안 화면이면 오른쪽 위 ⋯ → "Safari로 열기")</small></li>
+      <li>맨 아래 <b>공유(□↑)</b> 버튼을 누르고 목록에서 <b>홈 화면에 추가</b>를 선택해요.</li>
+      <li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 🎁 <b>강서 혜택</b> 아이콘이 생겨요. 누르면 항상 최신 내용으로 열려요.</li>
+    </ol>
+    <p class="howto-note">홈 화면 <b>위젯</b>에 내용을 직접 띄우려면 App Store의 <b>Scriptable</b> 앱이 필요해요. 필요하시면 위젯용 코드를 따로 만들어 드릴게요.</p>
+  </section>
+
+  <section class="summary" id="summary"></section>
+
+  <section class="quick-row" id="quickLinks"></section>
+
+  <section class="controls">
+    <div class="tabs" id="tabs">
+      <button class="tab active" type="button" data-tab="all">전체</button>
+      <button class="tab" type="button" data-tab="benefits">청년·혜택<span class="cnt" id="cntBenefits"></span></button>
+      <button class="tab" type="button" data-tab="events">행사·모집<span class="cnt" id="cntEvents"></span></button>
+      <button class="tab" type="button" data-tab="facilities">도서관·헬스<span class="cnt" id="cntFacilities"></span></button>
+    </div>
+  </section>
+
+  <section id="list"></section>
+
+  <section class="section-box">
+    <h2>챙길 때 알아 둘 것</h2>
+    <ul>
+      <li><b>주소 이전 = 자동 혜택 시작</b> — 강서구에 전입신고를 하면 구민 생활안전보험은 자동 가입돼요. 1월 15일 이후 입주하면 전입신고부터 챙기세요.</li>
+      <li><b>청년월세 지원</b> — 2027년 3월 접수 예정(잠정)이라 아직 공고 전이에요. 1월에 방을 계약하면 임대차계약서와 월세 이체 내역을 모아 두면 바로 신청할 수 있어요.</li>
+      <li><b>혜택·행사는 바뀔 수 있어요</b> — 신청 전 각 카드의 공식 링크에서 대상·마감일을 꼭 확인하세요. 이 페이지는 매일 낮 12시 30분에 새 소식이 있을 때 자동으로 갱신돼요.</li>
+    </ul>
+  </section>
+
+  <footer id="footer"></footer>
+</main>
+
+<script>
+const state = { data: null, tab: 'all' };
+
+function esc(s){
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function statusClass(s){
+  if(s === '상시' || s === '진행중') return 'b-good';
+  if(s === '모집중' || s === '예정') return 'b-blue';
+  if(s === '자동가입') return 'b-teal';
+  if(s === '내년 예정' || s === '마감') return 'b-warn';
+  return 'b-neutral';
+}
+
+function fmtUpdated(iso){
+  const d = new Date(iso);
+  if(isNaN(d)) return iso || '';
+  const parts = new Intl.DateTimeFormat('ko-KR', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(d).reduce((o,p)=>{ o[p.type]=p.value; return o; }, {});
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute} KST`;
+}
+
+function benefitCard(b){
+  return `
+    <article class="card">
+      <div class="card-body">
+        <div class="top-badges">
+          <span class="badge b-cat">${esc(b.category || '혜택')}</span>
+          <span class="badge ${statusClass(b.status)}">${esc(b.status || '')}</span>
+        </div>
+        <div class="title">${esc(b.title)}</div>
+        <div class="reward">${esc(b.reward)}</div>
+        <div class="meta">
+          <div><span class="mlabel">대상</span>${esc(b.eligibility)}</div>
+          <div><span class="mlabel">일정</span>${esc(b.deadline)}</div>
+        </div>
+        ${b.tip ? `<div class="note-box">💡 ${esc(b.tip)}</div>` : ''}
+        ${b.url ? `<div class="actions"><a class="btn primary" href="${esc(b.url)}" target="_blank" rel="noopener">안내·신청 보기</a></div>` : ''}
+      </div>
+    </article>`;
+}
+
+function eventCard(ev){
+  return `
+    <article class="card">
+      <div class="card-body">
+        <div class="top-badges">
+          <span class="badge b-cat">행사·모집</span>
+          <span class="badge ${statusClass(ev.status)}">${esc(ev.status || '')}</span>
+        </div>
+        <div class="title">${esc(ev.title)}</div>
+        <div class="meta">
+          <div><span class="mlabel">일시</span>${esc(ev.date)}</div>
+          <div><span class="mlabel">장소</span>${esc(ev.place)}</div>
+          <div><span class="mlabel">요금</span>${esc(ev.fee)}</div>
+        </div>
+        ${ev.note ? `<div class="note-box">💡 ${esc(ev.note)}</div>` : ''}
+        ${ev.url ? `<div class="actions"><a class="btn primary" href="${esc(ev.url)}" target="_blank" rel="noopener">자세히 보기</a></div>` : ''}
+      </div>
+    </article>`;
+}
+
+function facilityCard(f){
+  const mapUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(f.name + ' ' + f.address);
+  const tel = (f.phone || '').replace(/[^0-9]/g, '');
+  return `
+    <article class="card">
+      <div class="card-body">
+        <div class="top-badges">
+          <span class="badge b-kind">${esc(f.kind || '시설')}</span>
+          ${f.note ? `<span class="badge b-neutral">${esc(f.note)}</span>` : ''}
+        </div>
+        <div class="title">${esc(f.name)}</div>
+        <div class="meta">
+          <div><span class="mlabel">주소</span>${esc(f.address)}</div>
+          <div><span class="mlabel">시간</span>${esc(f.hours)}</div>
+          <div><span class="mlabel">휴관</span>${esc(f.closed)}</div>
+          <div><span class="mlabel">요금</span>${esc(f.price)}</div>
+          <div><span class="mlabel">전화</span>${esc(f.phone)}</div>
+        </div>
+        <div class="actions">
+          ${tel ? `<a class="btn" href="tel:${tel}">📞 전화</a>` : ''}
+          <a class="btn" href="${esc(mapUrl)}" target="_blank" rel="noopener">📍 지도</a>
+          ${f.url ? `<a class="btn primary" href="${esc(f.url)}" target="_blank" rel="noopener">홈페이지</a>` : ''}
+        </div>
+      </div>
+    </article>`;
+}
+
+function sectionTitle(text, n){
+  return `<h2 class="section-title">${esc(text)} <span class="n">${n}</span></h2>`;
+}
+
+function render(){
+  const d = state.data;
+  if(!d) return;
+
+  document.getElementById('stamp').textContent =
+    `업데이트: ${fmtUpdated(d.updated_at)} · 기준일 ${d.date_label || ''}`;
+  if(d.summary) document.getElementById('summaryLine').textContent = d.summary;
+
+  const benefits = d.benefits || [];
+  const events = d.events || [];
+  const facilities = d.facilities || [];
+
+  const available = benefits.filter(b => b.status !== '내년 예정' && b.status !== '마감').length;
+  document.getElementById('summary').innerHTML = `
+    <div class="stat"><div class="label">혜택</div><div class="val">${benefits.length}건</div><div class="sub">지금 이용 ${available}건</div></div>
+    <div class="stat"><div class="label">행사·모집</div><div class="val">${events.length}건</div><div class="sub">1월 마곡·강서</div></div>
+    <div class="stat"><div class="label">도서관·헬스</div><div class="val">${facilities.length}곳</div><div class="sub">무료·저렴 시설</div></div>
+  `;
+
+  document.getElementById('cntBenefits').textContent = benefits.length;
+  document.getElementById('cntEvents').textContent = events.length;
+  document.getElementById('cntFacilities').textContent = facilities.length;
+
+  document.getElementById('quickLinks').innerHTML = (d.quick_links || []).map(q => {
+    const isRooms = (q.url || '').startsWith('rooms');
+    return `<a class="quick ${isRooms ? 'rooms' : ''}" href="${esc(q.url)}" ${isRooms ? '' : 'target="_blank" rel="noopener"'}>${esc(q.label)}</a>`;
+  }).join('');
+
+  const listEl = document.getElementById('list');
+  let html = '';
+
+  if(state.tab === 'all' || state.tab === 'benefits'){
+    if(benefits.length){
+      html += sectionTitle('청년·혜택', benefits.length);
+      html += benefits.map(benefitCard).join('');
+    }
+  }
+  if(state.tab === 'all' || state.tab === 'events'){
+    if(events.length){
+      html += sectionTitle('행사·모집', events.length);
+      html += events.map(eventCard).join('');
+    }
+  }
+  if(state.tab === 'all' || state.tab === 'facilities'){
+    if(facilities.length){
+      html += sectionTitle('도서관·헬스', facilities.length);
+      html += facilities.map(facilityCard).join('');
+    }
+  }
+
+  listEl.innerHTML = html || `<div class="empty">표시할 항목이 없어요.</div>`;
+
+  document.getElementById('footer').innerHTML =
+    `개인정보가 없는 공유용 페이지예요.<br>새 혜택·행사가 확인되면 자동으로 업데이트돼요.`;
+}
+
+function loadData(){
+  const stamp = document.getElementById('stamp');
+  stamp.textContent = '불러오는 중...';
+  fetch('./gangseo-data.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => { state.data = d; render(); })
+    .catch(() => {
+      document.getElementById('list').innerHTML = '<div class="empty">데이터를 불러오지 못했어요. 잠시 후 새로고침을 눌러 주세요.</div>';
+      stamp.textContent = '불러오기 실패';
+    });
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.tab = btn.dataset.tab;
+  render();
+});
+
+document.getElementById('howtoBtn').addEventListener('click', () => {
+  const el = document.getElementById('howto');
+  el.hidden = !el.hidden;
+  if(!el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('refreshBtn').addEventListener('click', loadData);
+
+loadData();
+</script>
+</body>
+</html>

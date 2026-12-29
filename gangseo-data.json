@@ -1,0 +1,197 @@
+{
+  "updated_at": "2026-12-30T00:15:00+09:00",
+  "date_label": "2026년 12월 30일 (수)",
+  "summary": "지금 받을 수 있는 혜택 6건 · 행사·모집 7건 · 도서관·체육시설 4곳",
+  "region_label": "서울 강서구 · 마곡",
+  "benefits": [
+    {
+      "title": "강서사랑상품권 (서울페이+)",
+      "category": "생활",
+      "eligibility": "강서구민 누구나 (서울페이+ 앱에서 구매)",
+      "reward": "구매 시 5% 할인 + 소득공제 30%",
+      "status": "상시",
+      "deadline": "상시 · 월 50만원 한도 (예산 소진 시 조기 마감)",
+      "tip": "서울페이+ 앱에서 구매 후 마곡·가양 식당·편의점 등 강서구 가맹점에서 사용",
+      "url": "https://www.gangseo.seoul.kr/eco/eco010101"
+    },
+    {
+      "title": "강서구 구민 생활안전보험",
+      "category": "안전",
+      "eligibility": "강서구에 주민등록을 둔 모든 구민 (전입 시 자동 가입)",
+      "reward": "대중교통 사고 부상치료 최대 100만원 · 상해 4주 이상 진단 10만원 · 화상수술 50만원 · 상해 후유장해 최대 500만원",
+      "status": "자동가입",
+      "deadline": "보험기간 2026.2.1~2027.1.31 (매년 갱신) · 사고일로부터 3년 내 청구",
+      "tip": "1월 전입신고만 하면 별도 신청 없이 자동 적용. 청구·문의 1522-3556 (강서구청 안전관리과 02-2600-6807)",
+      "url": "https://www.gangseo.seoul.kr/gs031202"
+    },
+    {
+      "title": "국토부 청년월세 지원",
+      "category": "주거",
+      "eligibility": "부모와 따로 사는 무주택 청년 (2027년 기준 만 18~34세, 군복무 최대 3년 연장) · 소득 기준 충족",
+      "reward": "실제 내는 월세 범위에서 월 최대 20만원 · 최대 24개월",
+      "status": "내년 예정",
+      "deadline": "2027년 3월 접수 예정 (잠정·공고 전) · 2026년엔 3/30~5/29",
+      "tip": "2027년 소득기준이 1인 월 274만원 이하로 완화 확정. 2월 말부터 복지로 공지 확인. 1월 방 계약 때 임대차계약서·월세 이체내역 챙겨 두세요. 문의 1599-0001",
+      "url": "https://www.gangseo.seoul.kr/welfare/wel050501"
+    },
+    {
+      "title": "서울청년센터 강서",
+      "category": "청년",
+      "eligibility": "만 19~39세 서울시 청년 (강서구 거주·생활권 우선 선발)",
+      "reward": "회의실·스튜디오 등 공간 무료 이용 · 청년정책 종합상담 · 금융교육 영테크 · 취업·진로 프로그램",
+      "status": "상시",
+      "deadline": "상시 (프로그램별 모집 공고 확인)",
+      "tip": "강서로231 2층 (우장산역 3번 출구 도보 5분) · 02-2600-5280 · 인스타그램 @syc_gangseo",
+      "url": "https://youth.seoul.go.kr/orang/infoData/sprtInfo/list.do?aplyPrdEndYmdUseYn=&cntrSe=gangseo&ctgry=&key=2309210005&orderBy=regYmd+desc&pageIndex=1&recordCountPerPage=12&sc_aplyPrdEndYmdUseYn=&sc_cntrSe=gangseo&sc_ctgry="
+    },
+    {
+      "title": "강서구 미취업 청년 자격증 응시료 지원",
+      "category": "청년",
+      "eligibility": "강서구 거주 미취업 청년 (거주요건은 공고 확인)",
+      "reward": "자격증 응시료 연 최대 10만원 실비 지원",
+      "status": "내년 예정",
+      "deadline": "2026년분 조기 마감 → 2027년 상반기 공고 예정",
+      "tip": "2027년 공고가 뜨면 바로 신청 — 2026년엔 예산 소진으로 조기 마감됐어요",
+      "url": "https://youth.seoul.go.kr/infoData/sprtInfo/view.do?sprtInfoId=69799"
+    },
+    {
+      "title": "청년마음건강지원사업",
+      "category": "청년",
+      "eligibility": "만 19~34세 청년 · 소득 제한 없음",
+      "reward": "3개월 / 10회 심리상담 바우처",
+      "status": "모집중",
+      "deadline": "상시 신청 (대기 발생 가능)",
+      "tip": "대기가 있을 수 있으니 마음이 힘들 때 미리 신청해 두세요 · 강서구청 복지지원과 문의",
+      "url": "http://www.gangseo.seoul.go.kr/welfare/wel011007"
+    },
+    {
+      "title": "강서구 무료 생활체육 프로그램",
+      "category": "생활",
+      "eligibility": "강서구민 누구나 (프로그램별 대상 확인)",
+      "reward": "마곡공원 아침체조 등 무료 생활체육 (아침체조 4~11월 평일 06:00~07:00)",
+      "status": "상시",
+      "deadline": "프로그램별 모집 공지 확인",
+      "tip": "아침체조는 4~11월 운영이라 겨울엔 쉬어요. 봄 개강 프로그램 공지가 올라오면 챙겨 보세요",
+      "url": "https://sports.gangseo.seoul.kr/fmcs/27"
+    }
+  ],
+  "events": [
+    {
+      "title": "강서 윈터 스케이트장",
+      "date": "2026.12.24 ~ 2027.1.24 · 매일 13:00~21:00 (7회차, 회차당 50분 · 18~19시 정비)",
+      "place": "마곡광장 썬큰광장 (마곡중앙5로 9) · 마곡나루역 도보 1분",
+      "fee": "1인 2,000원 (스케이트·보호장구 대여 포함) · 회차당 80명",
+      "url": "https://xn--939au21bv7a2xj8zkisf.com/",
+      "status": "모집중",
+      "note": "장갑·두꺼운 양말은 직접 준비(대여 없음). 주 단위 사전예약(매주 월요일 10시 다음 주분 오픈, 강서구민 우선), 남은 자리는 현장 접수 · 02-2600-6410"
+    },
+    {
+      "title": "서울식물원 겨울전시 《겨울과 식물사이》",
+      "date": "2026.11.13 ~ 2027.1.31 · 09:30~17:00 (입장 마감 16:00) · 매주 월요일 휴관",
+      "place": "서울식물원 전시온실 (지중해관·열대관) · 마곡동로 161 (양천향교역 도보 9분 / 마곡나루역 연결)",
+      "fee": "성인 5,000원 (기후동행패스 등 적용 시 50% → 2,500원)",
+      "url": "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=20986&searchCondition=&searchKeyword=&pageIndex=1",
+      "status": "진행중",
+      "note": "지중해관 '겨울의 축복' 국산 포인세티아 20품종 + 열대관 '오늘, 난' 호접란 '아리아' 등 난초 40여 종 · 02-2104-9716"
+    },
+    {
+      "title": "《다정한 균형: 서로를 비추는》 기획전 + 전시해설",
+      "date": "전시 2026.6.23 ~ 2027.5.16 (화~일 10:00~17:00) · 해설 1/7·14·21·28(목) 11:00·15:00, 1/2·9·16·23·30(토) 11:00",
+      "place": "식물문화센터 프로젝트홀2 · 주제원 · 온실 (마곡문화관은 1/1~3/15 휴관)",
+      "fee": "무료 (온실·주제원은 입장권 별도)",
+      "url": "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=21421&searchCondition=&searchKeyword=&pageIndex=1",
+      "status": "모집중",
+      "note": "전시해설은 성인 대상 · 회당 15명 · 서울시 공공서비스예약으로 사전예약 · 02-2104-9886"
+    },
+    {
+      "title": "서울식물원 투어 (온실·주제원 해설)",
+      "date": "매주 화~일 10:00 / 14:00 (90분) · 1/1, 1/2 미운영",
+      "place": "서울식물원 (식물문화센터 온실 입구)",
+      "fee": "무료 (온실 입장료 별도) · 회당 15명 · 서울시 공공서비스예약",
+      "url": "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=21421&searchCondition=&searchKeyword=&pageIndex=1",
+      "status": "모집중",
+      "note": "1월에는 토요일 '서울식물원의 새' 탐조 프로그램(1/9·16·23·30 10:00, 1,000원)도 있어요"
+    },
+    {
+      "title": "김수민 초대전 《감정의 잔상》",
+      "date": "2027.1.4 ~ 1.16 · 월·화·목~토 10:30~17:30, 수 13:00~17:30, 일 휴관",
+      "place": "비커밍갤러리 (강서구 등촌로39마길 5 102호) · 9호선 등촌역 7번 출구 도보 약 8분",
+      "fee": "무료",
+      "url": "https://www.culture.go.kr/portal/cltInfo/oneCltInfo/oneCltInfoView.do?menuNo=200010&pblprfrSn=415202",
+      "status": "예정",
+      "note": "마곡에서 가까운 등촌동 작은 갤러리 · 02-2666-7579"
+    },
+    {
+      "title": "식물문화센터 무료 전시 (씨앗도서관 겨울 기획전 · 정원지원실 「초록, 속」)",
+      "date": "2026.12.1 ~ 2027.2.28 · 화~일 10:00~17:00 (월 휴관)",
+      "place": "서울식물원 식물문화센터 1층 (온실 입장권 없이 무료)",
+      "fee": "무료",
+      "url": "https://botanicpark.seoul.go.kr/front/board/newsView.do?sn=21161&searchCondition=&searchKeyword=&pageIndex=1",
+      "status": "진행중",
+      "note": "씨앗·열매 기획전 + 정원지원실 '베란다 캠핑'"
+    },
+    {
+      "title": "마곡열린도서관 2027년 독서동아리 모집",
+      "date": "접수 2026.12.21 ~ 2027.1.4(월) 18:00 · 활동 2027년 1월 말~12월",
+      "place": "강서구립 마곡열린도서관 동아리실",
+      "fee": "무료 · 10팀 (6~12인 구성, 대표자는 강서구립도서관 정회원)",
+      "url": "https://lib.gangseo.seoul.kr/NoticeInfoDetail/34924/TOL",
+      "status": "모집중",
+      "note": "동아리실 주 1회 무료 대관 + 연 1회 북큐레이션 전시 또는 재능기부 조건 · 02-2064-0732"
+    }
+  ],
+  "facilities": [
+    {
+      "name": "강서구립 마곡열린도서관",
+      "kind": "도서관",
+      "address": "강서구 공항대로 135 (강서구청 A동 1층·B1) · 마곡역 1번 출구 도보 5분",
+      "hours": "월~목 09:00~22:00 · 토·일 09:00~18:00",
+      "closed": "매주 금요일 · 법정공휴일",
+      "price": "무료 (도서 대출 등)",
+      "phone": "02-2064-0730",
+      "url": "https://gsmy.gangseo.seoul.kr/",
+      "note": "2026-11-14 개관한 신축 도서관"
+    },
+    {
+      "name": "강서도서관 가양관",
+      "kind": "도서관",
+      "address": "강서구 양천로55길 46",
+      "hours": "평일 09:00~20:00 · 주말 09:00~17:00",
+      "closed": "매월 1·3번째 금요일",
+      "price": "무료",
+      "phone": "02-3219-7043",
+      "url": "https://lib.gangseo.seoul.kr/",
+      "note": "마곡열린도서관 금요일 휴관 때 대체용"
+    },
+    {
+      "name": "강서구립 가양도서관",
+      "kind": "도서관",
+      "address": "강서구 양천로61길 101",
+      "hours": "열람실 07:00~22:00 · 종합자료실 월~목·토 09:00~22:00, 일 09:00~18:00",
+      "closed": "매주 금요일",
+      "price": "무료",
+      "phone": "02-3665-8797",
+      "url": "https://lib.gangseo.seoul.kr/",
+      "note": "열람실이 넓어 공부하기 좋음"
+    },
+    {
+      "name": "마곡레포츠센터",
+      "kind": "헬스·체육",
+      "address": "강서구 양천로 251 (강서구시설관리공단)",
+      "hours": "월~금 06:00~21:50 · 토 09:00~15:50 (11:50~12:50 정비)",
+      "closed": "일요일 · 공휴일",
+      "price": "헬스 월 약 50,000원 · 일일권 평일 6,000원 / 토 7,000원 (2시간 기준)",
+      "phone": "02-3663-7171",
+      "url": "https://sport.gssi.or.kr/",
+      "note": "신규 회원 접수 매월 25일~말일"
+    }
+  ],
+  "quick_links": [
+    { "label": "🏠 자취방 후보 사이트", "url": "rooms.html", "desc": "강서·5/9호선 매물 모음" },
+    { "label": "강서구청", "url": "https://www.gangseo.seoul.kr" },
+    { "label": "서울청년센터 강서", "url": "https://youth.seoul.go.kr/orang/infoData/sprtInfo/list.do?aplyPrdEndYmdUseYn=&cntrSe=gangseo&ctgry=&key=2309210005&orderBy=regYmd+desc&pageIndex=1&recordCountPerPage=12&sc_aplyPrdEndYmdUseYn=&sc_cntrSe=gangseo&sc_ctgry=" },
+    { "label": "강서구시설관리공단", "url": "https://sport.gssi.or.kr/" },
+    { "label": "강서구통합도서관", "url": "https://lib.gangseo.seoul.kr/" },
+    { "label": "서울식물원", "url": "https://botanicpark.seoul.go.kr/front/main.do" }
+  ]
+}
