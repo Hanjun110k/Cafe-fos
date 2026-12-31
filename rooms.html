@@ -252,7 +252,7 @@
 
 <div id="lightbox" onclick="closeLB()">
   <button class="lb-close" type="button" onclick="closeLB()">닫기 ✕</button>
-  <img id="lbImg" src="" alt="매물 사진 크게 보기">
+  <img id="lbImg" src="" alt="매물 사진 크게 보기" decoding="async">
   <div class="lb-cap" id="lbCap"></div>
 </div>
 
@@ -278,6 +278,17 @@ function openLB(src, cap){
 }
 function closeLB(){
   document.getElementById('lightbox').classList.remove('open');
+}
+
+// 외부 이미지(403 등) 로드 실패 시 깨진 아이콘·빈 박스를 남기지 않음
+function imgFail(img){
+  const wrap = img.closest('.gallery-wrap');
+  img.remove();
+  if(!wrap) return;
+  const left = wrap.querySelectorAll('.gallery img').length;
+  if(!left){ wrap.style.display = 'none'; return; }
+  const hint = wrap.querySelector('.photo-hint');
+  if(hint) hint.textContent = left > 1 ? `사진 ${left}장 · 옆으로 넘기기` : `눌러서 크게 보기`;
 }
 
 function render(){
@@ -335,7 +346,7 @@ function render(){
       const galleryHtml = imgs.length ? `
         <div class="gallery-wrap">
           <div class="gallery">
-            ${imgs.map((src, i) => `<img loading="lazy" src="${esc(src)}" alt="${esc(x.dong)} 매물 사진 ${i+1}" onclick="openLB('${esc(src)}','${esc(x.dong)} · ${esc(x.deposit)}/${esc(x.monthly)}만 (사진 ${i+1}/${imgs.length})')">`).join('')}
+            ${imgs.map((src, i) => `<img loading="lazy" decoding="async" src="${esc(src)}" alt="${esc(x.dong)} 매물 사진 ${i+1}" onerror="imgFail(this)" onclick="openLB('${esc(src)}','${esc(x.dong)} · ${esc(x.deposit)}/${esc(x.monthly)}만 (사진 ${i+1}/${imgs.length})')">`).join('')}
           </div>
           ${imgs.length > 1 ? `<div class="photo-hint">사진 ${imgs.length}장 · 옆으로 넘기기</div>` : `<div class="photo-hint">눌러서 크게 보기</div>`}
         </div>
@@ -404,12 +415,44 @@ document.getElementById('tabs').addEventListener('click', e => {
   document.getElementById(id).addEventListener('change', render);
 });
 
-fetch('./rooms-data.json?v=' + Date.now())
-  .then(r => r.json())
-  .then(d => { state.data = d; render(); })
-  .catch(() => {
-    document.getElementById('list').innerHTML = '<div class="empty">매물 데이터를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
-  });
+const CACHE_KEY = 'rooms_data_v1';
+
+function renderFromCache(){
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.listings)) return false;
+    state.data = d;
+    render();
+    return true;
+  } catch(e){ return false; }
+}
+
+function loadData(){
+  const stamp = document.getElementById('stamp');
+  if(!state.data) stamp.textContent = '불러오는 중...';
+  // 캐시 있으면 먼저 그린 뒤, ETag/304를 활용해 조용히 최신인지 확인
+  fetch('./rooms-data.json', { cache: 'no-cache' })
+    .then(r => { if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(d => {
+      const prevStr = state.data ? JSON.stringify(state.data) : '';
+      const newStr = JSON.stringify(d);
+      if(newStr !== prevStr){
+        state.data = d;
+        try { localStorage.setItem(CACHE_KEY, newStr); } catch(e){}
+        render();
+      }
+    })
+    .catch(() => {
+      if(state.data) return;
+      document.getElementById('list').innerHTML = '<div class="empty">매물 데이터를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>';
+      stamp.textContent = '불러오기 실패';
+    });
+}
+
+renderFromCache();
+loadData();
 </script>
 </body>
 </html>
